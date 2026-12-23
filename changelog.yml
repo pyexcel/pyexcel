@@ -1,9 +1,10 @@
 name: pyexcel
 organisation: pyexcel
 releases:
-- changes:
+- changes: []
   version: 0.7.8
   date: tbd
+- changes:
   - action: updated
     details:
     - Avoid collisions with existing names when suffixing duplicate row and column names.

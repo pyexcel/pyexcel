@@ -1,13 +1,20 @@
 Change log
 ================================================================================
 
+0.7.8 - tbd
+--------------------------------------------------------------------------------
+
 0.7.7 - 01.07.2026
 --------------------------------------------------------------------------------
 
 **updated**
 
+#. Avoid collisions with existing names when suffixing duplicate row and column
+   names.
 #. Preserve live data, row and column names, and sheet name when cloning or deep
    copying a Sheet.
+#. Group numeric column selections using data rows without treating headers or
+   row labels as data.
 
 **Fixed**
 
