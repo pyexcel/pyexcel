@@ -2,8 +2,11 @@ name: pyexcel
 organisation: pyexcel
 releases:
 - changes:
+  version: 0.7.8
+  date: tbd
   - action: updated
     details:
+    - Avoid collisions with existing names when suffixing duplicate row and column names.
     - "Preserve live data, row and column names, and sheet name when cloning or deep copying a Sheet."
   - action: Fixed
     details:
