@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     name: synchronize templates via moban
     permissions:
-      content: write
+      contents: write
     steps:
       - uses: actions/checkout@v2
       - name: Set up Python
