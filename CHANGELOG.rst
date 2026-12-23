@@ -4,10 +4,19 @@ Change log
 0.7.7 - 01.07.2026
 --------------------------------------------------------------------------------
 
+**updated**
+
+#. Preserve live data, row and column names, and sheet name when cloning or deep
+   copying a Sheet.
+
 **Fixed**
 
 #. `#310 <https://github.com/pyexcel/pyexcel/issues/310>`_: fix broken
    indentation in iget_records memory-reduction patch
+#. `#285 <https://github.com/pyexcel/pyexcel/issues/285>`_: display timedelta
+   values as strings without JSON serialization errors
+#. preserve row and column labels when deleting a named row or column by integer
+   index
 
 0.7.6 - 29.06.2026
 --------------------------------------------------------------------------------
