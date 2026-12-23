@@ -13,15 +13,15 @@ releases:
     - Accept the first row and column through their valid negative indices.
     - Reject row-zero and incomplete Excel-style cell references before accessing data.
     - "preserve row and column labels when deleting a named row or column by integer index"
+    - keep row and column names when combining sheets into a book
     - "`#282`: document that formula writing depends on the spreadsheet plugin"
 - changes:
   - action: Fixed
     details:
     - "`#310`: fix broken indentation in iget_records memory-reduction patch"
     - "`#285`: display timedelta values as strings without JSON serialization errors"
-
   version: 0.7.7
-  date: 01.07.2026
+  date: tbd
 - changes:
   - action: Fixed
     details:

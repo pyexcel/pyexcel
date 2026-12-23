@@ -757,14 +757,14 @@ class Matrix(SheetMeta):
                 self.cell_value(row, column, value)
 
     def __iadd__(self, other):
-        return _add(self.name, self.__array, other)
+        return _add(self.name, _book_sheet(self, in_place=True), other)
 
     def __add__(self, other):
         """Overload the + sign
 
         :returns: a new book
         """
-        return _add(self.name, copy.deepcopy(self.__array), other)
+        return _add(self.name, _book_sheet(self), other)
 
     def clone(self):
         return Matrix(copy.deepcopy(self.__array))
@@ -845,6 +845,22 @@ def transpose(in_array):
     return new_array
 
 
+def _book_sheet(matrix, *, in_place=False):
+    """Carry extracted labels separately so they stay usable as names."""
+    from pyexcel.sheet import Sheet
+
+    data = matrix.get_internal_array()
+    if not in_place:
+        data = copy.deepcopy(data)
+    if isinstance(matrix, Sheet):
+        return Sheet(
+            data,
+            colnames=copy.deepcopy(matrix.colnames),
+            rownames=copy.deepcopy(matrix.rownames),
+        )
+    return data
+
+
 def _add(name, left, right):
     from pyexcel.book import Book, local_uuid
 
@@ -865,7 +881,7 @@ def _add(name, left, right):
         if new_key in content:
             uid = local_uuid()
             new_key = f"{right.name}_{uid}"
-        content[new_key] = copy.deepcopy(right.get_internal_array())
+        content[new_key] = _book_sheet(right)
     else:
         raise TypeError
     new_book = Book()
