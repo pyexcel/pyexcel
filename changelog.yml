@@ -8,6 +8,7 @@ releases:
     details:
     - Avoid collisions with existing names when suffixing duplicate row and column names.
     - "Preserve live data, row and column names, and sheet name when cloning or deep copying a Sheet."
+    - Group numeric column selections using data rows without treating headers or row labels as data.
   - action: Fixed
     details:
     - "`#310`: fix broken indentation in iget_records memory-reduction patch"
