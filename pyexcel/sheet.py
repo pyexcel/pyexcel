@@ -168,8 +168,9 @@ class Sheet(Matrix):
     def clone(self):
         new_sheet = Sheet(
             copy.deepcopy(self.get_internal_array()),
-            name_columns_by_row=self.__row_index,
-            name_rows_by_column=self.__column_index,
+            name=self.name,
+            colnames=copy.deepcopy(self.colnames),
+            rownames=copy.deepcopy(self.rownames),
         )
         return new_sheet
 
@@ -352,15 +353,12 @@ class Sheet(Matrix):
             self.__row_names = new_series
 
     def delete_named_column_at(self, name):
-        """Works only after you named columns by a row
+        """Delete one column by name or index.
 
-        Given name to identify the column index, set the column to
-        the given array except the column name.
-        :param str name: a column name
+        Other column names and all row names are preserved.
+        :param str or int name: a column name or index
         """
         if isinstance(name, int):
-            if len(self.rownames) > 0:
-                self.rownames.pop(name)
             self.delete_columns([name])
         else:
             index = self.colnames.index(name)
@@ -387,14 +385,12 @@ class Sheet(Matrix):
         self.set_row_at(index, row_array)
 
     def delete_named_row_at(self, name):
-        """Take the first column as row names
+        """Delete one row by name or index.
 
-        Given name to identify the row index, set the row to
-        the given array except the row name.
+        Other row names and all column names are preserved.
+        :param str or int name: a row name or index
         """
         if isinstance(name, int):
-            if len(self.rownames) > 0:
-                self.rownames.pop(name)
             self.delete_rows([name])
         else:
             index = self.rownames.index(name)
@@ -638,15 +634,25 @@ class _RepresentedString:
 
 def make_names_unique(alist):
     """Append the number of occurrences to duplicated names"""
-    duplicates = {}
-    new_names = []
+    normalized = []
     for item in alist:
         if not compact.is_string(type(item)):
             item = str(item)
-        item = item.strip()
+        normalized.append(item.strip())
+
+    reserved = set(normalized)
+    duplicates = {}
+    new_names = []
+    for item in normalized:
         if item in duplicates:
-            duplicates[item] = duplicates[item] + 1
-            new_names.append("%s-%d" % (item, duplicates[item]))
+            suffix = duplicates[item] + 1
+            candidate = "%s-%d" % (item, suffix)
+            while candidate in reserved:
+                suffix += 1
+                candidate = "%s-%d" % (item, suffix)
+            duplicates[item] = suffix
+            reserved.add(candidate)
+            new_names.append(candidate)
         else:
             duplicates[item] = 0
             new_names.append(item)

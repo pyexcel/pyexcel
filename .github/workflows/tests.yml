@@ -6,7 +6,7 @@ jobs:
 
   test:
     name:  ${{ matrix.os }} / ${{ matrix.python_version }}
-    runs-on: ${{ matrix.os }}-latest 
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
