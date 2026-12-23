@@ -10,6 +10,8 @@ Change log
    indentation in iget_records memory-reduction patch
 #. `#285 <https://github.com/pyexcel/pyexcel/issues/285>`_: display timedelta
    values as strings without JSON serialization errors
+#. preserve row and column labels when deleting a named row or column by integer
+   index
 
 0.7.6 - 29.06.2026
 --------------------------------------------------------------------------------
