@@ -4,6 +4,11 @@ Change log
 0.7.7 - 01.07.2026
 --------------------------------------------------------------------------------
 
+**updated**
+
+#. Preserve live data, row and column names, and sheet name when cloning or deep
+   copying a Sheet.
+
 **Fixed**
 
 #. `#310 <https://github.com/pyexcel/pyexcel/issues/310>`_: fix broken
