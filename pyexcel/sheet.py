@@ -243,10 +243,14 @@ class Sheet(Matrix):
             if len(self.colnames) == 0:
                 self.name_columns_by_row(0)
             column_index = self.colnames.index(column_index_or_name)
+        names = {}
         for row in self.rows():
-            if not groups[row[column_index]] and self.colnames:
-                groups[row[column_index]].append(self.colnames)
-            groups[row[column_index]].append(row)
+            value = row[column_index]
+            # sheet names are text; equal values, e.g. 1 and 1.0, share one
+            name = names.setdefault(value, str(value))
+            if not groups[name] and self.colnames:
+                groups[name].append(self.colnames)
+            groups[name].append(row)
         return Book(groups)
 
     def top(self, lines=5):
