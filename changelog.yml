@@ -15,6 +15,7 @@ releases:
     - "preserve row and column labels when deleting a named row or column by integer index"
     - keep row and column names when combining sheets into a book
     - "`#282`: document that formula writing depends on the spreadsheet plugin"
+    - "take column names from the matching row of the added sheet, not its last row, when using column + or +="
   - action: Fixed
     details:
     - "`#310`: fix broken indentation in iget_records memory-reduction patch"

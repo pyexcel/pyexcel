@@ -84,7 +84,8 @@ class Sheet(Matrix):
         """
         self.__column_names = []
         self.__row_names = []
-        self.__row_index = -1
+        # row of incoming data that holds the names, when columns are added
+        self.__row_index = 0
         self.__column_index = -1
         self.init(
             sheet=sheet,
@@ -172,6 +173,7 @@ class Sheet(Matrix):
             colnames=copy.deepcopy(self.colnames),
             rownames=copy.deepcopy(self.rownames),
         )
+        new_sheet.__row_index = self.__row_index
         return new_sheet
 
     def __deepcopy__(self, memo):
