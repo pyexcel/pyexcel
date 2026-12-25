@@ -2,15 +2,9 @@ name: pyexcel
 organisation: pyexcel
 releases:
 - changes:
-  - action: fixed
-    details:
-    - "count negative row and column slice bounds from the end, so `del sheet.row[-1:]` removes only the last row"
-  date: tbd
-  version: 0.7.8
-- changes:
   version: 0.7.7
   date: 25.12.2026
-  - action: updated
+  - action: Updated
     details:
     - Avoid collisions with existing names when suffixing duplicate row and column names.
     - "Preserve live data, row and column names, and sheet name when cloning or deep copying a Sheet."
@@ -26,6 +20,7 @@ releases:
     - "`#310`: fix broken indentation in iget_records memory-reduction patch"
     - "`#285`: display timedelta values as strings without JSON serialization errors"
     - group rows by columns that hold numbers, dates or booleans instead of text
+    - "count negative row and column slice bounds from the end, so `del sheet.row[-1:]` removes only the last row"
 - changes:
   - action: Fixed
     details:
