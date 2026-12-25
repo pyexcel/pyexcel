@@ -1,3 +1,5 @@
+from datetime import date
+
 import pytest
 from pyexcel import Sheet
 
@@ -32,3 +34,29 @@ def test_grouping_by_index_uses_data_columns_with_row_names():
 def test_header_only_sheet_has_no_groups():
     sheet = Sheet([["kind", "value"]], name_columns_by_row=0)
     assert sheet.group_rows_by_column(0).to_dict() == {}
+
+
+@pytest.mark.parametrize(
+    "values, names",
+    [
+        ([1, 2, 1], ["1", "2"]),
+        ([1, 2.5, 1.0], ["1", "2.5"]),
+        ([True, False, True], ["True", "False"]),
+        (
+            [date(2026, 1, 2), date(2026, 1, 3), date(2026, 1, 2)],
+            ["2026-01-02", "2026-01-03"],
+        ),
+    ],
+)
+def test_grouping_by_values_that_are_not_text(values, names):
+    a, b, c = values
+    sheet = Sheet(
+        [["kind", "value"], [a, 1], [b, 2], [c, 3]],
+        name_columns_by_row=0,
+    )
+    book = sheet.group_rows_by_column("kind")
+    assert book.sheet_names() == names
+    assert book.to_dict() == {
+        names[0]: [["kind", "value"], [a, 1], [c, 3]],
+        names[1]: [["kind", "value"], [b, 2]],
+    }
