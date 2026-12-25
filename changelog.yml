@@ -14,13 +14,13 @@ releases:
     - Reject row-zero and incomplete Excel-style cell references before accessing data.
     - "preserve row and column labels when deleting a named row or column by integer index"
     - keep row and column names when combining sheets into a book
+    - group rows by columns that hold numbers, dates or booleans instead of text
+    - "count negative row and column slice bounds from the end, so `del sheet.row[-1:]` removes only the last row"
     - "`#282`: document that formula writing depends on the spreadsheet plugin"
   - action: Fixed
     details:
     - "`#310`: fix broken indentation in iget_records memory-reduction patch"
     - "`#285`: display timedelta values as strings without JSON serialization errors"
-    - group rows by columns that hold numbers, dates or booleans instead of text
-    - "count negative row and column slice bounds from the end, so `del sheet.row[-1:]` removes only the last row"
 - changes:
   - action: Fixed
     details:
