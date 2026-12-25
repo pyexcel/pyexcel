@@ -2,6 +2,12 @@ name: pyexcel
 organisation: pyexcel
 releases:
 - changes:
+  - action: fixed
+    details:
+    - "count negative row and column slice bounds from the end, so `del sheet.row[-1:]` removes only the last row"
+  date: tbd
+  version: 0.7.8
+- changes:
   version: 0.7.7
   date: 25.12.2026
   - action: updated

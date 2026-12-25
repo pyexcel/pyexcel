@@ -48,6 +48,9 @@ class CommonPropertyAmongRowNColumn:
 
 def analyse_slice(aslice, upper_bound):
     """An internal function to analyze a given slice"""
+    if (aslice.start or 0) < 0 or (aslice.stop or 0) < 0:
+        # count from the end, as python lists do
+        return list(range(*aslice.indices(upper_bound)))
     if aslice.start is None:
         start = 0
     else:
