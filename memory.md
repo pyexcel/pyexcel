@@ -51,3 +51,4 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - Row.select and Column.select resolve tuples of names like lists before filtering in sheet order.
 - `Sheet` filters deletion indices before passing them to `Matrix` so an index before the start cannot wrap twice and delete data without its label.
 - `core.iget_records` reads the header once, then iterates the remaining rows directly. Using `enumerate` here can retain a raw row while the generator is suspended. The generator drops its previous record before asking the source for another row.
+- `Matrix.set_column_at` resolves negative column indices before writing so appended rows use the same column as existing rows. Other cells in new rows are padded with empty strings.
