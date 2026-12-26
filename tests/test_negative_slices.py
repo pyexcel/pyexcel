@@ -2,6 +2,9 @@ import pytest
 import pyexcel as p
 
 NEGATIVE_SLICES = [
+    slice(None, None, -1),
+    slice(2, 0, -1),
+    slice(None, 0, -2),
     slice(-2, None),
     slice(-1, None),
     slice(None, -1),
@@ -61,3 +64,14 @@ def test_set_negative_slice():
 
     sheet.column[-1:] = [9, 9, 9]
     assert sheet.array == [[1, 2, 9], [0, 0, 9], [0, 0, 9]]
+
+
+def test_zero_slice_step_does_not_delete_rows_or_columns():
+    sheet = make_sheet()
+
+    with pytest.raises(ValueError, match="slice step cannot be zero"):
+        del sheet.row[::0]
+    with pytest.raises(ValueError, match="slice step cannot be zero"):
+        del sheet.column[::0]
+
+    assert sheet.array == DATA

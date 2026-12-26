@@ -1,6 +1,12 @@
 name: pyexcel
 organisation: pyexcel
 releases:
+- version: 0.7.8
+  date: tbd
+  changes:
+  - action: fixed
+    details:
+    - Honor reverse row and column slices and reject a zero step before changing cells.
 - changes:
   version: 0.7.7
   date: 25.12.2026
