@@ -39,6 +39,22 @@ def test_first_row_selected_by_negative_index_remains_a_copy():
     assert sheet.row[0] == [1, 2]
 
 
+@pytest.mark.parametrize("axis", ["row", "column"])
+@pytest.mark.parametrize("named", [False, True])
+def test_delete_ignores_indices_before_the_first_item(axis, named):
+    names = {"rownames": ["a", "b"], "colnames": ["x", "y"]} if named else {}
+    sheet = Sheet([[1, 2], [3, 4]], **names)
+    accessor = getattr(sheet, axis)
+    del accessor[-3]
+    assert list(sheet.rows()) == [[1, 2], [3, 4]]
+
+    del accessor[-3, -2]
+    assert list(sheet.rows()) == ([[3, 4]] if axis == "row" else [[2], [4]])
+    if named:
+        assert sheet.rownames == (["b"] if axis == "row" else ["a", "b"])
+        assert sheet.colnames == (["x", "y"] if axis == "row" else ["y"])
+
+
 def test_negative_column_assignment_extends_sheet():
     sheet = Sheet([[1, 2], [3, 4]])
     sheet.column[-1] = [5, 6, 7, 8]

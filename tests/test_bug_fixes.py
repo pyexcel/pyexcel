@@ -1,12 +1,16 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
+import gc
 import os
+import weakref
 from datetime import datetime
 from textwrap import dedent
 
 import psutil
+import pytest
 import pyexcel as p
+from pyexcel.internal.generators import SheetStream
 
 from ._compact import StringIO, OrderedDict
 from .nose_tools import eq_
@@ -379,6 +383,44 @@ def test_issue_92_verify_save_as():
     csv_io = p.save_as(records=records, dest_file_type="csv")
     content = "a,b,c\r\n1,2,3\r\n,2,\r\n,,3\r\n"
     eq_(csv_io.getvalue(), content)
+
+
+@pytest.mark.parametrize("headers", [None, ["b"]])
+def test_iget_records_releases_raw_row(headers):
+    class Row(list):
+        pass
+
+    refs = []
+
+    def make_row():
+        row = Row([1, 2])
+        refs.append(weakref.ref(row))
+        return row
+
+    def rows():
+        yield ["a", "b"]
+        yield make_row()
+
+    records = p.iget_records(
+        sheet_stream=SheetStream("test", rows()), custom_headers=headers
+    )
+    record = next(records)
+    gc.collect()
+    assert refs[0]() is None
+    assert record == ({"b": 2} if headers else {"a": 1, "b": 2})
+
+
+def test_iget_records_releases_previous_record_before_reading_next():
+    def rows():
+        yield ["a"]
+        yield [1]
+        gc.collect()
+        assert previous() is None
+        yield [2]
+
+    records = p.iget_records(sheet_stream=SheetStream("test", rows()))
+    previous = weakref.ref(next(records))
+    assert next(records) == {"a": 2}
 
 
 def test_issue_95_preserve_order_in_iget_orders():

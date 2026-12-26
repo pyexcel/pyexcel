@@ -86,7 +86,8 @@ class Row(utils.CommonPropertyAmongRowNColumn):
             +---+
 
         """
-        new_indices = []
+        if isinstance(indices, tuple) and indices:
+            indices = list(indices)
         if compact.is_array_type(indices, str):
             new_indices = utils.names_to_indices(indices, self._ref.rownames)
         else:

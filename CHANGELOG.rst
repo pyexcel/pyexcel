@@ -4,17 +4,48 @@ Change log
 0.7.8 - tbd
 --------------------------------------------------------------------------------
 
-0.7.7 - 01.07.2026
---------------------------------------------------------------------------------
-
 **updated**
 
+#. Honor reverse row and column slices and reject a zero step before changing
+   cells.
+#. Ignore out-of-range negative indices when deleting sheet rows or columns.
+#. Release the raw row before yielding an iget_records record and drop the
+   previous record before reading another row.
+
+0.7.8 - tbd
+--------------------------------------------------------------------------------
+
+**fixed**
+
+#. Honor reverse row and column slices and reject a zero step before changing
+   cells.
+#. Keep matching rows and columns when selecting by a tuple of names.
+
+0.7.7 - 26.12.2026
+--------------------------------------------------------------------------------
+
+**Updated**
+
+#. Honor reverse row and column slices and reject a zero step before changing
+   cells.
 #. Avoid collisions with existing names when suffixing duplicate row and column
    names.
 #. Preserve live data, row and column names, and sheet name when cloning or deep
    copying a Sheet.
 #. Group numeric column selections using data rows without treating headers or
    row labels as data.
+#. Preserve row names when selecting or excluding columns with Sheet.project.
+#. Accept the first row and column through their valid negative indices.
+#. Reject row-zero and incomplete Excel-style cell references before accessing
+   data.
+#. preserve row and column labels when deleting a named row or column by integer
+   index
+#. keep row and column names when combining sheets into a book
+#. group rows by columns that hold numbers, dates or booleans instead of text
+#. count negative row and column slice bounds from the end, so `del
+   sheet.row[-1:]` removes only the last row
+#. `#282 <https://github.com/pyexcel/pyexcel/issues/282>`_: document that
+   formula writing depends on the spreadsheet plugin
 
 **Fixed**
 
@@ -22,8 +53,9 @@ Change log
    indentation in iget_records memory-reduction patch
 #. `#285 <https://github.com/pyexcel/pyexcel/issues/285>`_: display timedelta
    values as strings without JSON serialization errors
-#. preserve row and column labels when deleting a named row or column by integer
-   index
+#. group rows by columns that hold numbers, dates or booleans instead of text
+#. count negative row and column slice bounds from the end, so `del
+   sheet.row[-1:]` removes only the last row
 
 0.7.6 - 29.06.2026
 --------------------------------------------------------------------------------
