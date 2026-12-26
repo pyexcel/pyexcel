@@ -11,6 +11,8 @@ Change log
 #. Ignore out-of-range negative indices when deleting sheet rows or columns.
 #. Release the raw row before yielding an iget_records record and drop the
    previous record before reading another row.
+#. Keep values in the selected column when a negative index assignment adds
+   rows.
 
 0.7.8 - tbd
 --------------------------------------------------------------------------------
