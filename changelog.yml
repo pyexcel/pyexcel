@@ -7,9 +7,10 @@ releases:
   - action: fixed
     details:
     - Honor reverse row and column slices and reject a zero step before changing cells.
-- changes:
-  version: 0.7.7
+    - Ignore out-of-range negative indices when deleting sheet rows or columns.
+- version: 0.7.7
   date: 25.12.2026
+  changes:
   - action: Updated
     details:
     - Avoid collisions with existing names when suffixing duplicate row and column names.
