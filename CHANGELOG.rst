@@ -1,6 +1,30 @@
 Change log
 ================================================================================
 
+0.7.8 - tbd
+--------------------------------------------------------------------------------
+
+0.7.7 - 01.07.2026
+--------------------------------------------------------------------------------
+
+**updated**
+
+#. Avoid collisions with existing names when suffixing duplicate row and column
+   names.
+#. Preserve live data, row and column names, and sheet name when cloning or deep
+   copying a Sheet.
+#. Group numeric column selections using data rows without treating headers or
+   row labels as data.
+
+**Fixed**
+
+#. `#310 <https://github.com/pyexcel/pyexcel/issues/310>`_: fix broken
+   indentation in iget_records memory-reduction patch
+#. `#285 <https://github.com/pyexcel/pyexcel/issues/285>`_: display timedelta
+   values as strings without JSON serialization errors
+#. preserve row and column labels when deleting a named row or column by integer
+   index
+
 0.7.6 - 29.06.2026
 --------------------------------------------------------------------------------
 
