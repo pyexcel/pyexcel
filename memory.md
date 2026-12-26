@@ -47,3 +47,4 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - Changelog: `changelog.yml` newest first; unreleased -> `date: tbd`; actions `added|updated|removed|fixed`.
 - Matrix/Sheet changes: check `internal/sheets/*` and `tests/` for row/column/series behavior.
 - New output/input format attribute (e.g. `sheet.xyz`) comes from plugin registration, not hardcoding in Sheet.
+- Row and column slicing shares `internal/sheets/_shared.py`: reversed or negative-bound slices follow Python normalization, a zero step raises, and forward slices retain the existing equal-bound single-index behavior.
