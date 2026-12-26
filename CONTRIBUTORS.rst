@@ -6,11 +6,11 @@
 In alphabetical order:
 
 * `2000gautammehta-cell <https://github.com/2000gautammehta-cell>`_
-* `AdamT77 <https://github.com/AdamT77>`_
 * `Akshaya Kumar Sharma <https://github.com/akshayakrsh>`_
 * `Andre Almar <https://github.com/andrealmar>`_
 * `Arunkumar Rajendran <https://github.com/arunkumar-ra>`_
 * `Ayan Banerjee <https://github.com/ayan-b>`_
+* `Chorispora <https://github.com/Chorispora>`_
 * `Chris Hill-Scott <https://github.com/quis>`_
 * `Craig Anderson <https://github.com/craiga>`_
 * `D. Yu <https://github.com/darylyu>`_
