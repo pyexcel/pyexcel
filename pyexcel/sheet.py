@@ -19,6 +19,11 @@ from pyexcel.internal.sheets.column import Column as NamedColumn
 from pyexcel.internal.sheets.matrix import Matrix
 
 
+def _deletion_indices(indices, size):
+    # Matrix would count any remaining negative index from the end again.
+    return [i if i >= 0 else size + i for i in indices if -size <= i < size]
+
+
 class Sheet(Matrix):
     """Two dimensional data container for filtering, formatting and iteration
 
@@ -326,7 +331,7 @@ class Sheet(Matrix):
             if len(self.__column_names) > 0
             else self.number_of_columns()
         )
-        column_indices = [i if i >= 0 else ncols + i for i in column_indices]
+        column_indices = _deletion_indices(column_indices, ncols)
         Matrix.delete_columns(self, column_indices)
         if len(self.__column_names) > 0:
             new_series = [
@@ -346,7 +351,7 @@ class Sheet(Matrix):
             if len(self.__row_names) > 0
             else self.number_of_rows()
         )
-        row_indices = [i if i >= 0 else nrows + i for i in row_indices]
+        row_indices = _deletion_indices(row_indices, nrows)
         Matrix.delete_rows(self, row_indices)
         if len(self.__row_names) > 0:
             new_series = [
