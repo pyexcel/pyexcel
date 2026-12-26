@@ -49,3 +49,5 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - New output/input format attribute (e.g. `sheet.xyz`) comes from plugin registration, not hardcoding in Sheet.
 - Row and column slicing shares `internal/sheets/_shared.py`: reversed or negative-bound slices follow Python normalization, a zero step raises, and forward slices retain the existing equal-bound single-index behavior.
 - `Sheet` filters deletion indices before passing them to `Matrix` so an index before the start cannot wrap twice and delete data without its label.
+- `core.iget_records` reads the header once, then iterates the remaining rows directly. Using `enumerate` here can retain a raw row while the generator is suspended. The generator drops its previous record before asking the source for another row.
+

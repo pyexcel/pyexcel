@@ -215,34 +215,26 @@ def iget_records(custom_headers=None, **keywords):
     and should work well with large files.
     """
     sheet_stream = sources.get_sheet_stream(on_demand=True, **keywords)
-    headers = None
-    for row_index, row in enumerate(sheet_stream.payload):
-        if row_index == 0:
-            headers = row
+    # enumerate can retain the last row even after deleting its local name.
+    rows = iter(sheet_stream.payload)
+    headers = next(rows, None)
+    for row in rows:
+        if custom_headers:
+            tmp_dict = dict(
+                zip_longest(headers, row, fillvalue=constants.DEFAULT_NA),
+            )
+            del row
+            ordered_dict = OrderedDict()
+            for name in custom_headers:
+                ordered_dict[name] = tmp_dict[name]
+            del tmp_dict
         else:
-            if custom_headers:
-                # custom order
-                tmp_dict = dict(
-                    zip_longest(headers, row, fillvalue=constants.DEFAULT_NA),
-                )
-                # Release row before yielding so the generator frame does not
-                # hold the raw row data while the caller processes the record
-                # (reduces peak memory with wide rows).
-                del row
-                ordered_dict = OrderedDict()
-                for name in custom_headers:
-                    ordered_dict[name] = tmp_dict[name]
-                del tmp_dict
-                yield ordered_dict
-            else:
-                # default order
-                ordered_dict = OrderedDict(
-                    zip_longest(headers, row, fillvalue=constants.DEFAULT_NA),
-                )
-                # Release the raw row before yielding so the generator frame
-                # does not hold it while the caller processes the record.
-                del row
-                yield ordered_dict
+            ordered_dict = OrderedDict(
+                zip_longest(headers, row, fillvalue=constants.DEFAULT_NA),
+            )
+            del row
+        yield ordered_dict
+        del ordered_dict
 
 
 @append_doc(docs.GET_BOOK_DICT)
