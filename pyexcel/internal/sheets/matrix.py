@@ -191,28 +191,30 @@ class Matrix(SheetMeta):
         raise IndexError(constants.MESSAGE_INDEX_OUT_OF_RANGE)
 
     def set_column_at(self, column_index, data_array, starting=0):
-        """Updates a column data range
+        """Update a column, appending rows as needed.
 
-        It works like this if the call is:
-        set_column_at(2, ['N','N', 'N'], 1)::
+        For example, set_column_at(2, ['N', 'N', 'N'], 1) produces::
 
                 +--> column_index = 2
                 |
             A B C
             1 3 N <- starting = 1
             2 4 N
+                N
 
-        This function will not set element outside the current table range
+        Other cells in each new row are filled with empty strings.
 
-        :param int column_index: which column to be modified
-        :param list data_array: one dimensional array
-        :param int staring: from which index, the update happens
-        :raises IndexError: if column_index exceeds column range
-                            or starting exceeds row range
+        :param int column_index: negative indices count from the end
+        :param list data_array: values to write
+        :param int starting: first row to update
+        :raises IndexError: if column_index is out of range or starting
+                            is at or beyond the row count
         """
         nrows = self.number_of_rows()
         ncolumns = self.number_of_columns()
-        if column_index < ncolumns and starting < nrows:
+        if column_index < 0:
+            column_index += ncolumns
+        if 0 <= column_index < ncolumns and starting < nrows:
             real_len = len(data_array) + starting
             end = min(real_len, nrows)
             for i in range(starting, end):

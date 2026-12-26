@@ -7,6 +7,7 @@ releases:
   - action: fixed
     details:
     - Honor reverse row and column slices and reject a zero step before changing cells.
+    - Keep values in the selected column when a negative index assignment adds rows.
 - changes:
   version: 0.7.7
   date: 25.12.2026

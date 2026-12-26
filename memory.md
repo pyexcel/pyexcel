@@ -48,3 +48,4 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - Matrix/Sheet changes: check `internal/sheets/*` and `tests/` for row/column/series behavior.
 - New output/input format attribute (e.g. `sheet.xyz`) comes from plugin registration, not hardcoding in Sheet.
 - Row and column slicing shares `internal/sheets/_shared.py`: reversed or negative-bound slices follow Python normalization, a zero step raises, and forward slices retain the existing equal-bound single-index behavior.
+- `Matrix.set_column_at` resolves negative column indices before writing so appended rows use the same column as existing rows. Other cells in new rows are padded with empty strings.
