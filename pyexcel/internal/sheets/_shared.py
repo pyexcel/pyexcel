@@ -11,6 +11,7 @@ Locally shared utility functions
 import re
 import types
 from typing import Tuple
+from operator import index
 from functools import partial
 
 from .formatters import to_format
@@ -48,6 +49,10 @@ class CommonPropertyAmongRowNColumn:
 
 def analyse_slice(aslice, upper_bound):
     """An internal function to analyze a given slice"""
+    step = 1 if aslice.step is None else index(aslice.step)
+    if step <= 0 or (aslice.start or 0) < 0 or (aslice.stop or 0) < 0:
+        # Normalize reversed or relative slices as Python lists do.
+        return list(range(*aslice.indices(upper_bound)))
     if aslice.start is None:
         start = 0
     else:
@@ -59,13 +64,7 @@ def analyse_slice(aslice, upper_bound):
     if start > stop:
         raise ValueError
     if start < stop:
-        if aslice.step:
-            my_range = range(start, stop, aslice.step)
-        else:
-            my_range = range(start, stop)
-
-        # for py3, my_range is a range object
-        my_range = list(my_range)
+        my_range = list(range(start, stop, step))
     else:
         my_range = [start]
     return my_range
@@ -76,9 +75,9 @@ def excel_cell_position(pos_chars: str) -> Tuple[int, int]:
     translate MS excel position to index
     Return: (row: int, column: int)
     """
-    match = re.match("([A-Za-z]+)([0-9]+)", pos_chars)
+    match = re.fullmatch("([A-Za-z]+)([0-9]+)", pos_chars)
 
-    if match:
+    if match and int(match.group(2)) > 0:
         return int(match.group(2)) - 1, excel_column_index(match.group(1))
     raise KeyError(f"invalid index: {pos_chars}")
 

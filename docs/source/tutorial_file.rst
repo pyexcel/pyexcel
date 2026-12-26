@@ -4,7 +4,22 @@ Work with excel files
 
 .. WARNING::
 
-    The pyexcel DOES NOT consider Fonts, Styles, Formulas and Charts at all. When you load a stylish excel and update it, you definitely will lose all those styles.
+    pyexcel works with cell values. It does not preserve fonts, styles,
+    formulas, or charts when you read and rewrite a workbook.
+
+Writing formulas
+--------------------------------------------------------------------------------
+
+When you pass a string such as ``"=SUM(1,2)"`` to
+:func:`pyexcel.save_as` or :func:`pyexcel.save_book_as`, the output plugin
+decides whether to write it as a formula or as text. For example,
+``pyexcel-xlsx`` writes this string as a formula, whereas
+``pyexcel-xls`` and ``pyexcel-ods3`` write it as text. There is no
+format-independent flag in pyexcel to control this behavior.
+
+If the workbook must contain real formulas, use a writer that supports
+formulas for your target format. If you only need the results, compute them
+before exporting and pass the values to pyexcel.
 
 Open a csv file
 --------------------------------------------------------------------------------

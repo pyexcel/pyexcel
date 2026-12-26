@@ -1,6 +1,42 @@
 Change log
 ================================================================================
 
+0.7.7 - 26.12.2026
+--------------------------------------------------------------------------------
+
+**Updated**
+
+#. Honor reverse row and column slices and reject a zero step before changing
+   cells.
+#. Avoid collisions with existing names when suffixing duplicate row and column
+   names.
+#. Preserve live data, row and column names, and sheet name when cloning or deep
+   copying a Sheet.
+#. Group numeric column selections using data rows without treating headers or
+   row labels as data.
+#. Preserve row names when selecting or excluding columns with Sheet.project.
+#. Accept the first row and column through their valid negative indices.
+#. Reject row-zero and incomplete Excel-style cell references before accessing
+   data.
+#. preserve row and column labels when deleting a named row or column by integer
+   index
+#. keep row and column names when combining sheets into a book
+#. group rows by columns that hold numbers, dates or booleans instead of text
+#. count negative row and column slice bounds from the end, so `del
+   sheet.row[-1:]` removes only the last row
+#. `#282 <https://github.com/pyexcel/pyexcel/issues/282>`_: document that
+   formula writing depends on the spreadsheet plugin
+
+**Fixed**
+
+#. `#310 <https://github.com/pyexcel/pyexcel/issues/310>`_: fix broken
+   indentation in iget_records memory-reduction patch
+#. `#285 <https://github.com/pyexcel/pyexcel/issues/285>`_: display timedelta
+   values as strings without JSON serialization errors
+#. group rows by columns that hold numbers, dates or booleans instead of text
+#. count negative row and column slice bounds from the end, so `del
+   sheet.row[-1:]` removes only the last row
+
 0.7.6 - 29.06.2026
 --------------------------------------------------------------------------------
 

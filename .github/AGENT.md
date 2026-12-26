@@ -1,5 +1,9 @@
 # Changelog Agent Notes
 
+## Memory workflow (mandatory)
+- **Before reading any source code**, read [memory.md](memory.md) first. It describes the package layout, data flow and conventions. Only open source files when memory.md does not answer the question, and then read only what is needed.
+- **After every change made under these instructions**, update [memory.md](memory.md) so it stays accurate: new/removed/renamed modules, changed behavior or flow, new conventions or gotchas. Do this as the final step of the task, even if the change is small (note "no memory update needed" only when nothing it describes was affected).
+
 I reviewed [changelog.yml](changelog.yml) and understand its structure.
 
 ## Current format
@@ -45,6 +49,8 @@ I will follow these rules for all future changelog updates in [changelog.yml](ch
 
 ## Version bump exclusions (important)
 - Do **not** edit [setup.py](setup.py) for version bumps.
+- Do **not** edit [setup.cfg](setup.cfg) for version bumps.
+- Do **not** search [setup.cfg](setup.cfg) for version references.
 - Do **not** edit [pyexcel/__init__.py](pyexcel/__init__.py) for version bumps.
 - Do **not** edit [docs/source/conf.py](docs/source/conf.py) for version bumps.
 - Do **not** edit [pyexcel/__version__.py](pyexcel/__version__.py) for version bumps.
