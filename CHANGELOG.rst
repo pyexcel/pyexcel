@@ -6,8 +6,20 @@ Change log
 
 **updated**
 
+#. Honor reverse row and column slices and reject a zero step before changing
+   cells.
+#. Ignore out-of-range negative indices when deleting sheet rows or columns.
 #. Release the raw row before yielding an iget_records record and drop the
    previous record before reading another row.
+
+0.7.8 - tbd
+--------------------------------------------------------------------------------
+
+**fixed**
+
+#. Honor reverse row and column slices and reject a zero step before changing
+   cells.
+#. Keep matching rows and columns when selecting by a tuple of names.
 
 0.7.7 - 26.12.2026
 --------------------------------------------------------------------------------
