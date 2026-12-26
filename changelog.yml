@@ -7,9 +7,12 @@ releases:
   - action: fixed
     details:
     - Honor reverse row and column slices and reject a zero step before changing cells.
-- changes:
-  version: 0.7.7
+  - action: updated
+    details:
+    - Release the raw row before yielding an iget_records record and drop the previous record before reading another row.
+- version: 0.7.7
   date: 25.12.2026
+  changes:
   - action: Updated
     details:
     - Avoid collisions with existing names when suffixing duplicate row and column names.
