@@ -553,7 +553,7 @@ class Sheet(Matrix):
             array,
             name=self.name,
             name_columns_by_row=0,
-            rownames=self.rownames[:],
+            rownames=self.rownames[:] if self.colnames else None,
         )
 
     def to_dict(self, row=False):
