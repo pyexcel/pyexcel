@@ -6,6 +6,8 @@ releases:
   changes:
   - action: updated
     details:
+    - Honor reverse row and column slices and reject a zero step before changing cells.
+    - Ignore out-of-range negative indices when deleting sheet rows or columns.
     - Release the raw row before yielding an iget_records record and drop the previous record before reading another row.
 - changes:
   - action: Updated
