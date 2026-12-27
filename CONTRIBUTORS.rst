@@ -6,9 +6,9 @@
 In alphabetical order:
 
 * `2000gautammehta-cell <https://github.com/2000gautammehta-cell>`_
+* `baimo <https://github.com/baimocn>`_
 * `Chris Hill-Scott <https://github.com/quis>`_
-* `Craig Anderson <https://github.com/craiga>`_
-* `D. Yu <https://github.com/darylyu>`_
+* `Dipak Chaudhari <https://github.com/dchaudhari7177>`_
 * `grumpyboomer <https://github.com/grumpyboomer>`_
 * `J Harley <https://github.com/julzhk>`_
 * `Joel Nothman <https://github.com/jnothman>`_

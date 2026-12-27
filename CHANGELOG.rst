@@ -12,6 +12,14 @@ Change log
    and update_rows next to an input or output file given with its folder.
 #. Keep the row names in the preview of Sheet.top.
 
+unreleased - tbd
+--------------------------------------------------------------------------------
+
+**updated**
+
+#. Keep the requested rows and columns when selecting by negative indices or an
+   iterator.
+
 0.7.9 - 27.12.2026
 --------------------------------------------------------------------------------
 
