@@ -26,6 +26,7 @@ from pyexcel.internal.sheets.extended_list import PyexcelList
 from . import _shared as utils
 
 MatrixIndex = Union[Tuple[int, int], str]
+NOT_GIVEN = object()
 
 
 class Matrix(SheetMeta):
@@ -75,18 +76,21 @@ class Matrix(SheetMeta):
         """
         return compact.irange(self.number_of_columns())
 
-    def cell_value(self, row, column, new_value=None):
+    def cell_value(self, row, column, new_value=NOT_GIVEN):
         """Random access to table cells
 
         :param int row: row index which starts from 0
         :param int column: column index which starts from 0
-        :param any new_value: new value if this is to set the value
+        :param any new_value: new value if this is to set the value. None
+                              empties the cell.
         """
         fit = row < self.number_of_rows() and column < self.number_of_columns()
-        if new_value is None:
+        if new_value is NOT_GIVEN:
             if fit:
                 return self.__array[row][column]
             raise IndexError("Index out of range")
+        if new_value is None:
+            new_value = constants.DEFAULT_NA
         if not fit:
             width, array = uniform(self.__array, row + 1, column + 1)
             self.__width, self.__array = width, array
