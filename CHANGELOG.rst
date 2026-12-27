@@ -6,6 +6,7 @@ Change log
 
 **updated**
 
+#. Remove stale sheet attributes when deleting a sheet by name or index.
 #. Document how to iterate through records across workbook sheets (#292).
 #. Honor reverse row and column slices and reject a zero step before changing
    cells.
@@ -14,9 +15,8 @@ Change log
    previous record before reading another row.
 #. Keep values in the selected column when a negative index assignment adds
    rows.
-
-0.7.8 - tbd
---------------------------------------------------------------------------------
+#. Return no records from get_records and an empty dictionary from get_dict for
+   an empty source instead of raising IndexError.
 
 **fixed**
 
