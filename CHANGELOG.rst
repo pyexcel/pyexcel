@@ -12,6 +12,11 @@ Change log
    and update_rows next to an input or output file given with its folder.
 #. Keep the row names in the preview of Sheet.top.
 
+**updated**
+
+#. Release the SQLite database before removing it in the SQLAlchemy import
+   example on Windows.
+
 unreleased - tbd
 --------------------------------------------------------------------------------
 

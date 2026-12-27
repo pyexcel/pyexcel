@@ -16,7 +16,6 @@ In alphabetical order:
 * `leofratu <https://github.com/leofratu>`_
 * `Linghui Zeng <https://github.com/mathsyouth>`_
 * `Mark Mayo <https://github.com/marksmayo>`_
-* `Mateusz Konieczny <https://github.com/matkoniecz>`_
 * `Mrunmayee Daware <https://github.com/Mrun25>`_
 * `Nash Aschenbath <https://github.com/Aschenbath>`_
 * `nikolas <https://github.com/nikolas>`_
@@ -27,6 +26,7 @@ In alphabetical order:
 * `Simon Allen <https://github.com/garfunkel>`_
 * `simon klemenc <https://github.com/hiaselhans>`_
 * `SleepyBeethoven <https://github.com/SleepyBeethoven>`_
+* `Thomas-designer33 <https://github.com/Thomas-designer33>`_
 * `Wang Xizhang <https://github.com/codeofwxz>`_
 * `waya <https://github.com/wycoding>`_
 * `Wesley A. Cheng <https://github.com/wesleyacheng>`_
