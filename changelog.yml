@@ -6,6 +6,7 @@ releases:
   changes:
   - action: updated
     details:
+    - Remove stale sheet attributes when deleting a sheet by name or index.
     - Honor reverse row and column slices and reject a zero step before changing cells.
     - Ignore out-of-range negative indices when deleting sheet rows or columns.
     - Release the raw row before yielding an iget_records record and drop the previous record before reading another row.
