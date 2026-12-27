@@ -83,6 +83,49 @@ Please do not forget the second line to close the opened file handle:
 
    >>> p.free_resources()
 
+{% if sphinx %}
+Read records from every sheet in a workbook
+********************************************************************************
+
+Use :meth:`~pyexcel.iget_book` to open the workbook once. Each sheet has its
+own header row. Consume its rows before moving to the next sheet.
+
+.. testcode::
+   :hide:
+
+   >>> book = p.get_book(bookdict={
+   ...     "Drinks": [["Item", "Cups"], ["Tea", 2]],
+   ...     "Food": [["Item", "Slices"], ["Cake", 3]],
+   ... })
+   >>> stream = book.save_to_memory("xls")
+
+For example, suppose ``stream`` is a seekable binary file opened at the
+start of an XLS workbook. For an ODS stream, use ``file_type="ods"`` with
+an ODS reader installed.
+
+.. code-block:: python
+
+   >>> import pyexcel as p
+   >>> try:
+   ...     for sheet in p.iget_book(file_stream=stream, file_type="xls"):
+   ...         rows = iter(sheet.to_array())
+   ...         headers = next(rows, None)
+   ...         if not headers:
+   ...             continue
+   ...         for row in rows:
+   ...             record = dict(zip(headers, row))
+   ...             print(sheet.name, record)
+   ... finally:
+   ...     p.free_resources()
+   Drinks {'Item': 'Tea', 'Cups': 2}
+   Food {'Item': 'Cake', 'Slices': 3}
+
+This example assumes unique column names and rows as wide as the header.
+Use ``sheet.to_array()`` to iterate over rows. Accessing ``sheet.array``
+collects the whole sheet in a list. The reader plugin determines how much
+of the underlying file it buffers.
+
+{% endif %}
 Get two dimensional array
 ********************************************************************************
 

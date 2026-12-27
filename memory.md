@@ -22,7 +22,7 @@ Top level modules:
 - `source_plugin.py` – `SourcePluginManager`/`SOURCE` (lml `PluginManager`); registry keyed `"{target}-{action}"` e.g. `sheet-read`; resolves which source matches given keywords; registers dot-notation attributes (`sheet.xls`, `book.csv`) via `attributes.py`.
 - `plugins.py` – `RENDERER`, `PARSER` (`IOPluginManager`, keyed by file type, lowercase).
 - `meta.py` – `PyexcelObject`, `SheetMeta`, `BookMeta`, presenters/importers (`sheet.csv`, `sheet.set.csv`-style attribute magic), `StreamAttribute`.
-- `generators.py` – `SheetStream`, `BookStream` (lazy/on-demand iteration; `to_dict`).
+- `generators.py` – `SheetStream`, `BookStream` (lazy/on-demand iteration; `to_dict`). See `docs/source/two-liners.rst` for the per-sheet record recipe using `sheet.to_array()`.
 - `sheets/` – data model: `matrix.py` (Matrix, 880 lines, biggest), `row.py`, `column.py`, `formatters.py`, `_shared.py`, `extended_list.py`.
 - `garbagecollector.py` (`free_resources`), `common.py`, `utils.py`.
 - `__init__.py` – exports `PARSER, RENDERER, SOURCE, BookStream, SheetStream`, and calls `lml.loader.scan_plugins_regex` for `^pyexcel_.+$` packages with a black list (pyexcel_io, xlsx, xls, ods, ods3, odsr, xlsxw, webio) and a white list (`pyexcel.plugins.parsers|renderers|sources`).
