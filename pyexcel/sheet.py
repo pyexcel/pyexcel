@@ -192,9 +192,12 @@ class Sheet(Matrix):
     def name_columns_by_row(self, row_index):
         """Use the elements of a specified row to represent individual columns
 
-        The specified row will be deleted from the data
+        The specified row will be deleted from the data. An empty sheet has no
+        such row, so it stays as it is.
         :param row_index: the index of the row that has the column names
         """
+        if self._is_empty():
+            return
         self.__row_index = row_index
         self.__column_names = make_names_unique(self.row_at(row_index))
         del self.row[row_index]
@@ -202,12 +205,20 @@ class Sheet(Matrix):
     def name_rows_by_column(self, column_index):
         """Use the elements of a specified column to represent individual rows
 
-        The specified column will be deleted from the data
+        The specified column will be deleted from the data. An empty sheet has
+        no such column, so it stays as it is.
         :param column_index: the index of the column that has the row names
         """
+        if self._is_empty():
+            return
         self.__column_index = column_index
         self.__row_names = make_names_unique(self.column_at(column_index))
         del self.column[column_index]
+
+    def _is_empty(self):
+        return not (
+            self.number_of_columns() or self.__column_names or self.__row_names
+        )
 
     def group_rows_by_column(self, column_index_or_name):
         """Group rows with similar column into a two-dimensional array.
@@ -491,7 +502,7 @@ class Sheet(Matrix):
                 the_dict = OrderedDict(zip(headers, column))
                 yield the_dict
 
-        else:
+        elif not self._is_empty():
             raise ValueError(constants.MESSAGE_DATA_ERROR_NO_SERIES)
 
     def project(self, new_ordered_columns, exclusion=False):
@@ -570,7 +581,7 @@ class Sheet(Matrix):
         elif len(self.rownames) > 0:
             for row in self.named_rows():
                 the_dict.update(row)
-        else:
+        elif not self._is_empty():
             raise NotImplementedError("Not implemented")
         return the_dict
 
