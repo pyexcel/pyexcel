@@ -17,7 +17,13 @@ from pyexcel.constants import MESSAGE_WARNING
 
 DEFAULT_OUT_FILE = "pyexcel_merged.csv"
 DEFAULT_OUT_XLS_FILE = "merged.xls"
-OUT_FILE_FORMATTER = "pyexcel_%s"
+OUT_FILE_PREFIX = "pyexcel"
+
+
+def _prefix_file_name(prefix, file_name):
+    """put a prefix before the file name, not before its folder"""
+    folder, name = os.path.split(get_string_file_name(file_name))
+    return os.path.join(folder, f"{prefix}_{name}")
 
 
 def update_columns(in_file_name, column_dicts, out_file_name=None):
@@ -33,7 +39,7 @@ def update_columns(in_file_name, column_dicts, out_file_name=None):
 
     """
     in_file_name = get_string_file_name(in_file_name)
-    default_out_file = OUT_FILE_FORMATTER % in_file_name
+    default_out_file = _prefix_file_name(OUT_FILE_PREFIX, in_file_name)
     if out_file_name:
         default_out_file = get_string_file_name(out_file_name)
     if os.path.exists(default_out_file):
@@ -56,7 +62,7 @@ def update_rows(in_file_name, row_dicts, out_file_name=None):
     :param str out_file_name: save the sheet as
     """
     in_file_name = get_string_file_name(in_file_name)
-    default_out_file = OUT_FILE_FORMATTER % in_file_name
+    default_out_file = _prefix_file_name(OUT_FILE_PREFIX, in_file_name)
     if out_file_name:
         default_out_file = get_string_file_name(out_file_name)
     if os.path.exists(default_out_file):
@@ -166,7 +172,7 @@ def split_a_book(file_name, out_file_name=None):
     else:
         saveas = file_name
     for sheet in book:
-        filename = f"{sheet.name}_{saveas}"
+        filename = _prefix_file_name(sheet.name, saveas)
         sheet.save_as(filename)
 
 
@@ -183,5 +189,5 @@ def extract_a_sheet_from_a_book(file_name, sheetname, out_file_name=None):
     else:
         saveas = file_name
     sheet = book[sheetname]
-    file_name = f"{sheetname}_{saveas}"
+    file_name = _prefix_file_name(sheetname, saveas)
     sheet.save_as(file_name)
