@@ -6,6 +6,8 @@ Change log
 
 **fixed**
 
+#. Write the files of split_a_book, extract_a_sheet_from_a_book, update_columns
+   and update_rows next to an input or output file given with its folder.
 #. Keep the row names in the preview of Sheet.top.
 
 0.7.9 - 27.12.2026
