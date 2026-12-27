@@ -274,6 +274,8 @@ class Sheet(Matrix):
         Preview top most 5 rows
         """
         sheet = Sheet(self.row[:lines])
+        if len(self.rownames) > 0:
+            sheet.rownames = self.__row_names[:lines]
         if len(self.colnames) > 0:
             sheet.colnames = self.__column_names
         return sheet
