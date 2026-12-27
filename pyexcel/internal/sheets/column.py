@@ -103,16 +103,11 @@ class Column(utils.CommonPropertyAmongRowNColumn):
             | 1 | 3 | 5 | 9 |
             +---+---+---+---+
         """
-        if isinstance(indices, tuple) and indices:
-            indices = list(indices)
-        if compact.is_array_type(indices, str):
-            new_indices = utils.names_to_indices(indices, self._ref.colnames)
-        else:
-            new_indices = indices
-        to_remove = []
-        for index in self._ref.column_range():
-            if index not in new_indices:
-                to_remove.append(index)
+        to_remove = utils.unselected_indices(
+            indices,
+            self._ref.number_of_columns(),
+            getattr(self._ref, "colnames", ()),
+        )
         self._ref.filter(column_indices=to_remove)
 
     def __delitem__(self, aslice):
