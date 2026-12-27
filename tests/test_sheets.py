@@ -219,6 +219,17 @@ class TestSheetRegion:
         ]
         assert expected == s.to_array()
 
+    def test_region_and_cut_clamp_out_of_bounds_corners(self):
+        s = Sheet([[1, 2], [3, 4]])
+        assert s.region([-1, -1], [5, 5]) == [[1, 2], [3, 4]]
+        assert s.cut([0, 0], [5, 5]) == [[1, 2], [3, 4]]
+        # Cutting beyond the sheet must not expand it.
+        assert s.to_array() == [["", ""], ["", ""]]
+
+        s = Sheet([[1, 2], [3, 4]])
+        assert s.cut([-1, 0], [1, 1]) == [[1]]
+        assert s.to_array() == [["", 2], [3, 4]]
+
     def test_cut_and_paste_region_within_limits_at_edge(self):
         data = [
             # 0 1  2  3  4 5   6
