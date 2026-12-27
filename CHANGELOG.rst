@@ -27,6 +27,8 @@ Change log
 
 **fixed**
 
+#. Keep the first data row when appending a named sheet's columns to a named
+   sheet.
 #. Honor reverse row and column slices and reject a zero step before changing
    cells.
 #. Keep matching rows and columns when selecting by a tuple of names.
