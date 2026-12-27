@@ -62,10 +62,13 @@ class Book(BookMeta):
             else:
                 # array
                 sheet = Sheet(value, name)
-            # this sheets keep sheet order
-            self.__sheets.update({name: sheet})
-            # this provide the convenience of access the sheet
-            self.__dict__[name.replace(" ", "_")] = sheet
+            self._store_sheet(name, sheet)
+
+    def _store_sheet(self, name, sheet):
+        # this sheets keep sheet order
+        self.__sheets[name] = sheet
+        # this provide the convenience of access the sheet
+        self.__dict__[name.replace(" ", "_")] = sheet
 
     def __iter__(self):
         return SheetIterator(self)
@@ -192,7 +195,7 @@ class Book(BookMeta):
             for name in names:
                 preferred = other.filename if len(names) == 1 else name
                 new_key = _unique_key(preferred, self.__sheets, base=name)
-                self.__sheets[new_key] = Sheet(other[name].array, new_key)
+                self._store_sheet(new_key, Sheet(other[name].array, new_key))
         elif isinstance(other, Sheet):
             self._add_a_sheet(other)
         else:
@@ -206,7 +209,7 @@ class Book(BookMeta):
         :param sheet: an instance of Sheet
         """
         new_key = _unique_key(sheet.name, self.__sheets)
-        self.__sheets[new_key] = Sheet(sheet.array, new_key)
+        self._store_sheet(new_key, Sheet(sheet.array, new_key))
 
     def to_dict(self):
         """Convert the book to a dictionary"""
