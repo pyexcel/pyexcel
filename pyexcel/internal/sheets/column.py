@@ -254,6 +254,25 @@ class Column(utils.CommonPropertyAmongRowNColumn):
 
         raise IndexError
 
+    @staticmethod
+    def _extend_with_sheet(target, other):
+        rows = copy.deepcopy(other.get_internal_array())
+        other_colnames = getattr(other, "colnames", [])
+        if other_colnames and getattr(target, "colnames", []):
+            # A named sheet keeps its column names outside the data,
+            # so pass them separately instead of letting the first
+            # data row be taken as the header row.
+            target.extend_columns_with_rows(
+                rows,
+                column_names=copy.deepcopy(other_colnames),
+            )
+        elif other_colnames:
+            target.extend_columns_with_rows(
+                [copy.deepcopy(other_colnames)] + rows,
+            )
+        else:
+            target.extend_columns_with_rows(rows)
+
     def __iadd__(self, other):
         """Overload += sign
 
@@ -264,9 +283,7 @@ class Column(utils.CommonPropertyAmongRowNColumn):
         elif isinstance(other, list):
             self._ref.extend_columns(copy.deepcopy(other))
         elif hasattr(other, "get_internal_array"):
-            self._ref.extend_columns_with_rows(
-                copy.deepcopy(other.get_internal_array()),
-            )
+            self._extend_with_sheet(self._ref, other)
         else:
             raise TypeError
 
@@ -282,9 +299,7 @@ class Column(utils.CommonPropertyAmongRowNColumn):
         elif isinstance(other, list):
             new_instance.extend_columns(copy.deepcopy(other))
         elif hasattr(other, "get_internal_array"):
-            new_instance.extend_columns_with_rows(
-                copy.deepcopy(other.get_internal_array()),
-            )
+            self._extend_with_sheet(new_instance, other)
         else:
             raise TypeError
 

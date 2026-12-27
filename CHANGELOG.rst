@@ -1,6 +1,13 @@
 Change log
 ================================================================================
 
+0.7.10 - tbd
+--------------------------------------------------------------------------------
+
+**fixed**
+
+#. Keep the row names in the preview of Sheet.top.
+
 0.7.9 - 27.12.2026
 --------------------------------------------------------------------------------
 
@@ -20,6 +27,8 @@ Change log
 
 **fixed**
 
+#. Keep the first data row when appending a named sheet's columns to a named
+   sheet.
 #. Honor reverse row and column slices and reject a zero step before changing
    cells.
 #. Keep matching rows and columns when selecting by a tuple of names.
