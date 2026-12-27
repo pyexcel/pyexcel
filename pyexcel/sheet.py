@@ -436,11 +436,23 @@ class Sheet(Matrix):
         else:
             Matrix.extend_rows(self, rows)
 
-    def extend_columns_with_rows(self, rows):
-        """Put rows on the right most side of the data"""
+    def extend_columns_with_rows(self, rows, column_names=None):
+        """Put rows on the right most side of the data
+
+        When this sheet has column names, the incoming column names
+        come from ``column_names`` if given, otherwise from the row
+        of ``rows`` at the position the names were taken from (the
+        first row when the names were supplied externally). The
+        caller's ``rows`` are left unchanged.
+        """
+        rows = list(rows)
         if len(self.colnames) > 0:
-            headers = rows.pop(self.__row_index)
-            self.__column_names += headers
+            if column_names is None:
+                header_index = self.__row_index if self.__row_index >= 0 else 0
+                column_names = rows.pop(header_index)
+            self.__column_names = make_names_unique(
+                self.__column_names + list(column_names)
+            )
         Matrix.extend_columns_with_rows(self, rows)
 
     def extend_columns(self, columns):
