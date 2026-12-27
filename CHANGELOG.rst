@@ -6,6 +6,7 @@ Change log
 
 **updated**
 
+#. Document how to iterate through records across workbook sheets (#292).
 #. Honor reverse row and column slices and reject a zero step before changing
    cells.
 #. Ignore out-of-range negative indices when deleting sheet rows or columns.
