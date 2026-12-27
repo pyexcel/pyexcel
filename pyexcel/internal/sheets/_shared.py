@@ -114,7 +114,7 @@ def names_to_indices(names, series):
 
 
 def unselected_indices(indices, size, names):
-    """Return the positions to remove, resolving selections before filtering."""
+    """Resolve the selection and return the positions to remove."""
     if isinstance(indices, str):
         indices = [indices]
     selected = set()

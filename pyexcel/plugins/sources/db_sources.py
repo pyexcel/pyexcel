@@ -118,7 +118,7 @@ class BookDbSource(AbstractSource):
 
 
 def _set_dictionary_key(adict, sheet_name):
-    (old_sheet_name, array) = list(adict.items())[0]
+    old_sheet_name, array = list(adict.items())[0]
     adict[sheet_name] = array
     adict.pop(old_sheet_name)
 
