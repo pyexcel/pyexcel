@@ -37,3 +37,43 @@ def test_first_row_selected_by_negative_index_remains_a_copy():
     row = sheet.row[-2]
     row[0] = 99
     assert sheet.row[0] == [1, 2]
+
+
+@pytest.mark.parametrize("axis", ["row", "column"])
+@pytest.mark.parametrize("named", [False, True])
+def test_delete_ignores_indices_before_the_first_item(axis, named):
+    names = {"rownames": ["a", "b"], "colnames": ["x", "y"]} if named else {}
+    sheet = Sheet([[1, 2], [3, 4]], **names)
+    accessor = getattr(sheet, axis)
+    del accessor[-3]
+    assert list(sheet.rows()) == [[1, 2], [3, 4]]
+
+    del accessor[-3, -2]
+    assert list(sheet.rows()) == ([[3, 4]] if axis == "row" else [[2], [4]])
+    if named:
+        assert sheet.rownames == (["b"] if axis == "row" else ["a", "b"])
+        assert sheet.colnames == (["x", "y"] if axis == "row" else ["y"])
+
+
+def test_negative_column_assignment_extends_sheet():
+    sheet = Sheet([[1, 2], [3, 4]])
+    sheet.column[-1] = [5, 6, 7, 8]
+    assert sheet.array == [[1, 5], [3, 6], ["", 7], ["", 8]]
+
+
+@pytest.mark.parametrize("index", [-1, -2, -3])
+@pytest.mark.parametrize("values", [[7], [7, 8, 9]])
+def test_set_negative_column_with_offset_matches_positive(index, values):
+    sheet = Sheet([[1, 2, 3], [4, 5, 6]])
+    expected = Sheet([[1, 2, 3], [4, 5, 6]])
+    sheet.set_column_at(index, values, starting=1)
+    expected.set_column_at(index + 3, values, starting=1)
+    assert sheet.array == expected.array
+
+
+@pytest.mark.parametrize("values", [[], [5, 6, 7]])
+def test_column_assignment_below_lower_bound_leaves_sheet_unchanged(values):
+    sheet = Sheet([[1, 2], [3, 4]])
+    with pytest.raises(IndexError):
+        sheet.column[-3] = values
+    assert sheet.array == [[1, 2], [3, 4]]

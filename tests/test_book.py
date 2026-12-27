@@ -1,3 +1,4 @@
+import pytest
 import pyexcel as p
 
 from .nose_tools import eq_
@@ -28,3 +29,44 @@ def test_sheet_ordering():
 
     book = p.Book(book_dict)
     eq_(book.sheet_names(), ["first", "middle", "last"])
+
+
+def test_remove_sheet_clears_attribute_by_name_and_index():
+    book = p.Book({"Sales Data": [[1]], "Totals": [[2]]})
+
+    book.remove_sheet("Sales Data")
+    assert not hasattr(book, "Sales_Data")
+    assert book.Totals is book[0]
+
+    del book[-1]
+    assert not hasattr(book, "Totals")
+
+
+def test_remove_sheet_preserves_another_sheet_with_the_same_alias():
+    book = p.Book({"Sales Data": [[1]], "Sales_Data": [[2]]})
+
+    del book["Sales Data"]
+    assert book.Sales_Data is book["Sales_Data"]
+
+
+def test_remove_sheet_restores_a_shadowed_sheet():
+    book = p.Book({"Sales Data": [[1]], "Sales_Data": [[2]]})
+
+    del book["Sales_Data"]
+    assert book.Sales_Data is book["Sales Data"]
+
+
+@pytest.mark.parametrize(
+    "key, error",
+    [
+        (2, IndexError),
+        (-2, IndexError),
+        ("Missing", KeyError),
+        (None, TypeError),
+    ],
+)
+def test_invalid_sheet_removal_keeps_attributes(key, error):
+    book = p.Book({"Sales": [[1]]})
+    with pytest.raises(error):
+        book.remove_sheet(key)
+    assert book.Sales is book["Sales"]

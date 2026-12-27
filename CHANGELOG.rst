@@ -1,6 +1,29 @@
 Change log
 ================================================================================
 
+0.7.9 - 27.12.2026
+--------------------------------------------------------------------------------
+
+**updated**
+
+#. Remove stale sheet attributes when deleting a sheet by name or index.
+#. Document how to iterate through records across workbook sheets (#292).
+#. Honor reverse row and column slices and reject a zero step before changing
+   cells.
+#. Ignore out-of-range negative indices when deleting sheet rows or columns.
+#. Release the raw row before yielding an iget_records record and drop the
+   previous record before reading another row.
+#. Keep values in the selected column when a negative index assignment adds
+   rows.
+#. Return no records from get_records and an empty dictionary from get_dict for
+   an empty source instead of raising IndexError.
+
+**fixed**
+
+#. Honor reverse row and column slices and reject a zero step before changing
+   cells.
+#. Keep matching rows and columns when selecting by a tuple of names.
+
 0.7.7 - 26.12.2026
 --------------------------------------------------------------------------------
 

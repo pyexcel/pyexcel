@@ -114,19 +114,20 @@ class Book(BookMeta):
         Remove a sheet
         """
         if isinstance(sheet, int):
-            sheet_names = self.sheet_names()
-            if sheet < len(sheet_names):
-                sheet_name = sheet_names[sheet]
-                del self.__sheets[sheet_name]
-            else:
-                raise IndexError
-        elif isinstance(sheet, str):
-            if sheet in self.__sheets:
-                del self.__sheets[sheet]
-            else:
-                raise KeyError
-        else:
+            sheet = self.sheet_names()[sheet]
+        elif not isinstance(sheet, str):
             raise TypeError
+
+        removed = self.__sheets.pop(sheet)
+        alias = sheet.replace(" ", "_")
+        if self.__dict__.get(alias) is removed:
+            del self.__dict__[alias]
+            # Different sheet names can share an attribute, e.g. A B and A_B.
+            if "_" in alias:
+                for name in reversed(self.__sheets):
+                    if name.replace(" ", "_") == alias:
+                        self.__dict__[alias] = self.__sheets[name]
+                        break
 
     def __getitem__(self, key):
         """Override operator[]"""
