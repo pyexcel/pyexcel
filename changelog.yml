@@ -15,8 +15,8 @@ releases:
     details:
     - Honor reverse row and column slices and reject a zero step before changing cells.
     - Keep matching rows and columns when selecting by a tuple of names.
-  version: 0.7.8
-  date: tbd
+  version: 0.7.9
+  date: 27.12.2026
 - changes:
   - action: Updated
     details:
