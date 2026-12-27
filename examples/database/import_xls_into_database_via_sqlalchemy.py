@@ -57,5 +57,7 @@ sheet = pyexcel.get_sheet(session=session, table=BirthRegister)
 print(sheet)
 
 session.close()
+# Release pooled SQLite connections before removing the file on Windows.
+engine.dispose()
 os.unlink('birth.db')
 os.unlink("birth.xls")
