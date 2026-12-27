@@ -6,7 +6,6 @@
 In alphabetical order:
 
 * `2000gautammehta-cell <https://github.com/2000gautammehta-cell>`_
-* `Chorispora <https://github.com/Chorispora>`_
 * `Chris Hill-Scott <https://github.com/quis>`_
 * `Craig Anderson <https://github.com/craiga>`_
 * `D. Yu <https://github.com/darylyu>`_
@@ -21,6 +20,7 @@ In alphabetical order:
 * `Mrunmayee Daware <https://github.com/Mrun25>`_
 * `Nash Aschenbath <https://github.com/Aschenbath>`_
 * `nikolas <https://github.com/nikolas>`_
+* `Orxan Mammadov <https://github.com/orxanmammadov>`_
 * `peterolkhov <https://github.com/peterolkhov>`_
 * `Rintze M. Zelle, PhD <https://github.com/rmzelle>`_
 * `Simeon Visser <https://github.com/svisser>`_
