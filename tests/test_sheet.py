@@ -69,3 +69,19 @@ def test_project_for_exclusion():
     ).strip()
     sheet = sheet.project(["B", "C"], exclusion=True)
     eq_(expected, str(sheet))
+
+
+def test_project_excludes_columns_from_an_iterator():
+    sheet = Sheet([[1, 2, 3, 4]], colnames=["A", "B", "C", "D"])
+    projected = sheet.project(iter(["D", "B"]), exclusion=True)
+
+    assert projected.to_array() == [["A", "C"], [1, 3]]
+    assert sheet.colnames == ["A", "B", "C", "D"]
+
+
+def test_project_excludes_every_column():
+    sheet = Sheet([[1], [2]], colnames=["A"], rownames=["x", "y"])
+    projected = sheet.project(iter(["A"]), exclusion=True)
+
+    assert projected.colnames == []
+    assert projected.to_array() == [["x"], ["y"]]

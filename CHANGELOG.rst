@@ -6,11 +6,14 @@ Change log
 
 **fixed**
 
+#. Clamp region cut corners to the sheet bounds instead of raising or wrapping.
 #. Give access by attribute to the sheets that `book += other` adds, as for the
    other sheets of a book.
 #. Write the files of split_a_book, extract_a_sheet_from_a_book, update_columns
    and update_rows next to an input or output file given with its folder.
 #. Keep the row names in the preview of Sheet.top.
+#. Honor an iterator of excluded columns in Sheet.project and keep the rows when
+   no columns remain.
 
 **updated**
 
