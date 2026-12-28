@@ -10,6 +10,7 @@ Building on top of matrix, adding named columns and rows support
 
 import copy
 from collections import defaultdict
+from collections.abc import Iterator
 
 from pyexcel import _compact as compact
 from pyexcel import constants
@@ -260,10 +261,22 @@ class Sheet(Matrix):
                 self.name_columns_by_row(0)
             column_index = self.colnames.index(column_index_or_name)
         names = {}
+        used_names = set()
         for row in self.rows():
             value = row[column_index]
-            # sheet names are text; equal values, e.g. 1 and 1.0, share one
-            name = names.setdefault(value, str(value))
+            # Sheet names are text; equal values, e.g. 1 and 1.0, share one
+            # group, but distinct values with the same text, e.g. 1 and
+            # "1", must not merge into one sheet.
+            if value not in names:
+                name = str(value)
+                suffix = 2
+                candidate = name
+                while candidate in used_names:
+                    candidate = "%s-%d" % (name, suffix)
+                    suffix += 1
+                names[value] = candidate
+                used_names.add(candidate)
+            name = names[value]
             if not groups[name] and self.colnames:
                 groups[name].append(self.colnames)
             groups[name].append(row)
@@ -274,6 +287,8 @@ class Sheet(Matrix):
         Preview top most 5 rows
         """
         sheet = Sheet(self.row[:lines])
+        if len(self.rownames) > 0:
+            sheet.rownames = self.__row_names[:lines]
         if len(self.colnames) > 0:
             sheet.colnames = self.__column_names
         return sheet
@@ -423,7 +438,7 @@ class Sheet(Matrix):
         :param ordereddist/list rows: a list of rows.
         """
         incoming_data = []
-        if isinstance(rows, compact.OrderedDict):
+        if isinstance(rows, dict):
             keys = rows.keys()
             for k in keys:
                 self.rownames.append(k)
@@ -436,11 +451,23 @@ class Sheet(Matrix):
         else:
             Matrix.extend_rows(self, rows)
 
-    def extend_columns_with_rows(self, rows):
-        """Put rows on the right most side of the data"""
+    def extend_columns_with_rows(self, rows, column_names=None):
+        """Put rows on the right most side of the data
+
+        When this sheet has column names, the incoming column names
+        come from ``column_names`` if given, otherwise from the row
+        of ``rows`` at the position the names were taken from (the
+        first row when the names were supplied externally). The
+        caller's ``rows`` are left unchanged.
+        """
+        rows = list(rows)
         if len(self.colnames) > 0:
-            headers = rows.pop(self.__row_index)
-            self.__column_names += headers
+            if column_names is None:
+                header_index = self.__row_index if self.__row_index >= 0 else 0
+                column_names = rows.pop(header_index)
+            self.__column_names = make_names_unique(
+                self.__column_names + list(column_names)
+            )
         Matrix.extend_columns_with_rows(self, rows)
 
     def extend_columns(self, columns):
@@ -449,7 +476,7 @@ class Sheet(Matrix):
         :param ordereddist/list columns: a list of columns
         """
         incoming_data = []
-        if isinstance(columns, compact.OrderedDict):
+        if isinstance(columns, dict):
             keys = columns.keys()
             for k in keys:
                 self.colnames.append(k)
@@ -557,6 +584,9 @@ class Sheet(Matrix):
         the_dict = self.to_dict()
         new_dict = OrderedDict()
         if exclusion:
+            # A membership check can exhaust an iterator on the first column.
+            if isinstance(new_ordered_columns, Iterator):
+                new_ordered_columns = set(new_ordered_columns)
             for column in the_dict.keys():
                 if column not in new_ordered_columns:
                     new_dict[column] = the_dict[column]
@@ -564,7 +594,11 @@ class Sheet(Matrix):
             for column in new_ordered_columns:
                 new_dict[column] = the_dict[column]
 
-        array = get_array(adict=new_dict)
+        if new_dict:
+            array = get_array(adict=new_dict)
+        else:
+            # The dictionary reader needs a first column to infer the shape.
+            array = [[] for _ in self.row_range()]
         return Sheet(
             array,
             name=self.name,

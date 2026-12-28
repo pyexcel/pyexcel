@@ -10,34 +10,23 @@ Reusable docstrings for pyexcel.core
 
 from . import keywords
 
-__GET_ARRAY__ = (
-    keywords.SOURCE_PARAMS_TABLE
-    + """
+__GET_ARRAY__ = keywords.SOURCE_PARAMS_TABLE + """
 **Parameters**
-    """
-    + keywords.SOURCE_PARAMS
-)
+    """ + keywords.SOURCE_PARAMS
 
 __GET_SHEET__ = keywords.EXAMPLE_NOTE_PAGINATION + __GET_ARRAY__
 
-__GET_BOOK__ = (
-    keywords.SOURCE_BOOK_PARAMS_TABLE
-    + """
+__GET_BOOK__ = keywords.SOURCE_BOOK_PARAMS_TABLE + """
 **Parameters**
-"""
-    + keywords.SOURCE_BOOK_PARAMS
-)
+""" + keywords.SOURCE_BOOK_PARAMS
 
-I_NOTE = (
-    """
+I_NOTE = """
 When you use this function to work on physical files, this function
 will leave its file handle open. When you finish the operation
 on its data, you need to call :func:`pyexcel.free_resources` to
 close file handle(s).
 
-"""
-    + keywords.I_NOTE
-)
+""" + keywords.I_NOTE
 
 __SAVE_AS__ = (
     """
@@ -69,10 +58,7 @@ parameters for :class:`pyexcel.Sheet` can be passed on, e.g.
 """
 )
 
-__SAVE_BOOK_AS__ = (
-    __GET_BOOK__
-    + keywords.DEST_BOOK_PARAMS
-    + """
+__SAVE_BOOK_AS__ = __GET_BOOK__ + keywords.DEST_BOOK_PARAMS + """
 
 Where the dictionary should have text as keys and two dimensional
 array as values.
@@ -90,7 +76,6 @@ django model     dest_models, dest_initializers,
                  dest_mapdict, dest_batch_size
 ================ ============================================
 """
-)
 
 GET_SHEET = __GET_SHEET__
 

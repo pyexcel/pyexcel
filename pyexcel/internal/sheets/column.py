@@ -103,16 +103,11 @@ class Column(utils.CommonPropertyAmongRowNColumn):
             | 1 | 3 | 5 | 9 |
             +---+---+---+---+
         """
-        if isinstance(indices, tuple) and indices:
-            indices = list(indices)
-        if compact.is_array_type(indices, str):
-            new_indices = utils.names_to_indices(indices, self._ref.colnames)
-        else:
-            new_indices = indices
-        to_remove = []
-        for index in self._ref.column_range():
-            if index not in new_indices:
-                to_remove.append(index)
+        to_remove = utils.unselected_indices(
+            indices,
+            self._ref.number_of_columns(),
+            getattr(self._ref, "colnames", ()),
+        )
         self._ref.filter(column_indices=to_remove)
 
     def __delitem__(self, aslice):
@@ -254,19 +249,36 @@ class Column(utils.CommonPropertyAmongRowNColumn):
 
         raise IndexError
 
+    @staticmethod
+    def _extend_with_sheet(target, other):
+        rows = copy.deepcopy(other.get_internal_array())
+        other_colnames = getattr(other, "colnames", [])
+        if other_colnames and getattr(target, "colnames", []):
+            # A named sheet keeps its column names outside the data,
+            # so pass them separately instead of letting the first
+            # data row be taken as the header row.
+            target.extend_columns_with_rows(
+                rows,
+                column_names=copy.deepcopy(other_colnames),
+            )
+        elif other_colnames:
+            target.extend_columns_with_rows(
+                [copy.deepcopy(other_colnames)] + rows,
+            )
+        else:
+            target.extend_columns_with_rows(rows)
+
     def __iadd__(self, other):
         """Overload += sign
 
         :return: self
         """
-        if isinstance(other, compact.OrderedDict):
+        if isinstance(other, dict):
             self._ref.extend_columns(copy.deepcopy(other))
         elif isinstance(other, list):
             self._ref.extend_columns(copy.deepcopy(other))
         elif hasattr(other, "get_internal_array"):
-            self._ref.extend_columns_with_rows(
-                copy.deepcopy(other.get_internal_array()),
-            )
+            self._extend_with_sheet(self._ref, other)
         else:
             raise TypeError
 
@@ -277,14 +289,12 @@ class Column(utils.CommonPropertyAmongRowNColumn):
         :return: new instance
         """
         new_instance = self._ref.clone()
-        if isinstance(other, compact.OrderedDict):
+        if isinstance(other, dict):
             new_instance.extend_columns(copy.deepcopy(other))
         elif isinstance(other, list):
             new_instance.extend_columns(copy.deepcopy(other))
         elif hasattr(other, "get_internal_array"):
-            new_instance.extend_columns_with_rows(
-                copy.deepcopy(other.get_internal_array()),
-            )
+            self._extend_with_sheet(new_instance, other)
         else:
             raise TypeError
 

@@ -86,16 +86,11 @@ class Row(utils.CommonPropertyAmongRowNColumn):
             +---+
 
         """
-        if isinstance(indices, tuple) and indices:
-            indices = list(indices)
-        if compact.is_array_type(indices, str):
-            new_indices = utils.names_to_indices(indices, self._ref.rownames)
-        else:
-            new_indices = indices
-        to_remove = []
-        for index in self._ref.row_range():
-            if index not in new_indices:
-                to_remove.append(index)
+        to_remove = utils.unselected_indices(
+            indices,
+            self._ref.number_of_rows(),
+            getattr(self._ref, "rownames", ()),
+        )
         self._ref.filter(row_indices=to_remove)
 
     def __delitem__(self, locator):
@@ -213,7 +208,7 @@ class Row(utils.CommonPropertyAmongRowNColumn):
 
         :return: self
         """
-        if isinstance(other, compact.OrderedDict):
+        if isinstance(other, dict):
             self._ref.extend_rows(copy.deepcopy(other))
         elif isinstance(other, list):
             self._ref.extend_rows(copy.deepcopy(other))
@@ -229,7 +224,7 @@ class Row(utils.CommonPropertyAmongRowNColumn):
         :return: new instance
         """
         new_instance = self._ref.clone()
-        if isinstance(other, compact.OrderedDict):
+        if isinstance(other, dict):
             new_instance.extend_rows(copy.deepcopy(other))
         elif isinstance(other, list):
             new_instance.extend_rows(copy.deepcopy(other))

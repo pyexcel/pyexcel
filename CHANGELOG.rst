@@ -1,6 +1,36 @@
 Change log
 ================================================================================
 
+0.7.10 - 28.12.2026
+--------------------------------------------------------------------------------
+
+**Updated**
+
+#. Accept a plain dict, not only an OrderedDict, when extending named rows or
+   columns.
+#. Clamp region cut corners to the sheet bounds instead of raising or wrapping.
+#. Give access by attribute to the sheets that `book += other` adds, as for the
+   other sheets of a book.
+#. Write the files of split_a_book, extract_a_sheet_from_a_book, update_columns
+   and update_rows next to an input or output file given with its folder.
+#. Keep the row names in the preview of Sheet.top.
+#. Read a book that has a sheet named after an attribute of the book, such as
+   `sheets` or `filename`.
+#. Keep distinct group values that share a text name, such as 1 and "1", in
+   separate sheets when grouping rows by column.
+#. Honor an iterator of excluded columns in Sheet.project and keep the rows when
+   no columns remain.
+#. Release the SQLite database before removing it in the SQLAlchemy import
+   example on Windows.
+
+unreleased - tbd
+--------------------------------------------------------------------------------
+
+**updated**
+
+#. Keep the requested rows and columns when selecting by negative indices or an
+   iterator.
+
 0.7.9 - 27.12.2026
 --------------------------------------------------------------------------------
 
@@ -20,6 +50,8 @@ Change log
 
 **fixed**
 
+#. Keep the first data row when appending a named sheet's columns to a named
+   sheet.
 #. Honor reverse row and column slices and reject a zero step before changing
    cells.
 #. Keep matching rows and columns when selecting by a tuple of names.
