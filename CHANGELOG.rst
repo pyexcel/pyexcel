@@ -6,6 +6,8 @@ Change log
 
 **fixed**
 
+#. Accept a plain dict, not only an OrderedDict, when extending named rows or
+   columns.
 #. Clamp region cut corners to the sheet bounds instead of raising or wrapping.
 #. Give access by attribute to the sheets that `book += other` adds, as for the
    other sheets of a book.
