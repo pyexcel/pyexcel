@@ -310,15 +310,27 @@ class Matrix(SheetMeta):
         :param slice bottomright_corner: the bottom right
                                          corner of the rectangle
         """
+        min_row, min_col, max_row, max_col = self._clamped_corners(
+            topleft_corner, bottomright_corner
+        )
         region = []
-        max_row = min(bottomright_corner[0], self.number_of_rows())
-        max_col = min(bottomright_corner[1], self.number_of_columns())
-        for row in range(topleft_corner[0], max_row):
+        for row in range(min_row, max_row):
             tmp_row = []
-            for column in range(topleft_corner[1], max_col):
+            for column in range(min_col, max_col):
                 tmp_row.append(self.cell_value(row, column))
             region.append(tmp_row)
         return region
+
+    def _clamped_corners(self, topleft_corner, bottomright_corner):
+        # Clamp both corners to the sheet: a negative corner would
+        # otherwise wrap around to the last row/column, and an
+        # out-of-range bottom-right corner must not expand the sheet
+        # when cut() clears cells through the cell_value setter.
+        min_row = max(topleft_corner[0], 0)
+        min_col = max(topleft_corner[1], 0)
+        max_row = min(bottomright_corner[0], self.number_of_rows())
+        max_col = min(bottomright_corner[1], self.number_of_columns())
+        return min_row, min_col, max_row, max_col
 
     def cut(self, topleft_corner, bottomright_corner):
         """Get a rectangle shaped data out and clear them in position
@@ -328,8 +340,11 @@ class Matrix(SheetMeta):
                                          corner of the rectangle
         """
         region = self.region(topleft_corner, bottomright_corner)
-        for row in range(topleft_corner[0], bottomright_corner[0]):
-            for column in range(topleft_corner[1], bottomright_corner[1]):
+        min_row, min_col, max_row, max_col = self._clamped_corners(
+            topleft_corner, bottomright_corner
+        )
+        for row in range(min_row, max_row):
+            for column in range(min_col, max_col):
                 self.cell_value(row, column, constants.DEFAULT_NA)
         return region
 
