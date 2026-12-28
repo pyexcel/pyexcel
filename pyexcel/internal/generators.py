@@ -9,7 +9,7 @@ Definition for the sheet and book generators.
 """
 
 from pyexcel._compact import OrderedDict
-from pyexcel.internal.common import SheetIterator
+from pyexcel.internal.common import SheetIterator, set_sheet_attribute
 
 
 class SheetStream:
@@ -58,6 +58,9 @@ class BookStream:
     does not read data into memory, it is memory efficient.
     """
 
+    # a sheet can have one of these names, but must not replace them
+    OWN_ATTRIBUTES = ("filename", "name_array", "path", "sheets")
+
     def __init__(self, sheets=None, filename="memory", path=None):
         """Book constructor
 
@@ -94,7 +97,7 @@ class BookStream:
             # this sheets keep sheet order
             self.sheets.update({name: sheet})
             # this provide the convenience of access the sheet
-            self.__dict__[name] = sheet
+            set_sheet_attribute(self, name, sheet)
         self.name_array = list(self.sheets.keys())
 
     def sheet_names(self):

@@ -11,7 +11,7 @@ Excel book
 from pyexcel.sheet import Sheet
 from pyexcel._compact import OrderedDict
 from pyexcel.internal.meta import BookMeta
-from pyexcel.internal.common import SheetIterator
+from pyexcel.internal.common import SheetIterator, set_sheet_attribute
 
 LOCAL_UUID = 0
 
@@ -22,6 +22,9 @@ class Book(BookMeta):
 
     For csv file, there will be just one sheet
     """
+
+    # a sheet can have one of these names, but must not replace them
+    OWN_ATTRIBUTES = ("filename",)
 
     def __init__(self, sheets=None, filename="memory", path=None):
         """
@@ -68,7 +71,7 @@ class Book(BookMeta):
         # this sheets keep sheet order
         self.__sheets[name] = sheet
         # this provide the convenience of access the sheet
-        self.__dict__[name.replace(" ", "_")] = sheet
+        set_sheet_attribute(self, name.replace(" ", "_"), sheet)
 
     def __iter__(self):
         return SheetIterator(self)
