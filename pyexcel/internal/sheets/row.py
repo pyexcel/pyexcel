@@ -208,7 +208,7 @@ class Row(utils.CommonPropertyAmongRowNColumn):
 
         :return: self
         """
-        if isinstance(other, compact.OrderedDict):
+        if isinstance(other, dict):
             self._ref.extend_rows(copy.deepcopy(other))
         elif isinstance(other, list):
             self._ref.extend_rows(copy.deepcopy(other))
@@ -224,7 +224,7 @@ class Row(utils.CommonPropertyAmongRowNColumn):
         :return: new instance
         """
         new_instance = self._ref.clone()
-        if isinstance(other, compact.OrderedDict):
+        if isinstance(other, dict):
             new_instance.extend_rows(copy.deepcopy(other))
         elif isinstance(other, list):
             new_instance.extend_rows(copy.deepcopy(other))

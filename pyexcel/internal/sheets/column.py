@@ -273,7 +273,7 @@ class Column(utils.CommonPropertyAmongRowNColumn):
 
         :return: self
         """
-        if isinstance(other, compact.OrderedDict):
+        if isinstance(other, dict):
             self._ref.extend_columns(copy.deepcopy(other))
         elif isinstance(other, list):
             self._ref.extend_columns(copy.deepcopy(other))
@@ -289,7 +289,7 @@ class Column(utils.CommonPropertyAmongRowNColumn):
         :return: new instance
         """
         new_instance = self._ref.clone()
-        if isinstance(other, compact.OrderedDict):
+        if isinstance(other, dict):
             new_instance.extend_columns(copy.deepcopy(other))
         elif isinstance(other, list):
             new_instance.extend_columns(copy.deepcopy(other))

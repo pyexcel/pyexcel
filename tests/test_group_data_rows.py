@@ -60,3 +60,15 @@ def test_grouping_by_values_that_are_not_text(values, names):
         names[0]: [["kind", "value"], [a, 1], [c, 3]],
         names[1]: [["kind", "value"], [b, 2]],
     }
+
+
+def test_grouping_distinct_values_with_same_text_name_do_not_merge():
+    """1 and "1" are different groups even though both name a sheet "1"."""
+    sheet = Sheet([[1, "a"], ["1", "b"], [1.0, "c"], ["1-2", "d"]])
+    book = sheet.group_rows_by_column(0)
+    assert book.sheet_names() == ["1", "1-2", "1-2-2"]
+    assert book.to_dict() == {
+        "1": [[1, "a"], [1.0, "c"]],
+        "1-2": [["1", "b"]],
+        "1-2-2": [["1-2", "d"]],
+    }

@@ -261,10 +261,22 @@ class Sheet(Matrix):
                 self.name_columns_by_row(0)
             column_index = self.colnames.index(column_index_or_name)
         names = {}
+        used_names = set()
         for row in self.rows():
             value = row[column_index]
-            # sheet names are text; equal values, e.g. 1 and 1.0, share one
-            name = names.setdefault(value, str(value))
+            # Sheet names are text; equal values, e.g. 1 and 1.0, share one
+            # group, but distinct values with the same text, e.g. 1 and
+            # "1", must not merge into one sheet.
+            if value not in names:
+                name = str(value)
+                suffix = 2
+                candidate = name
+                while candidate in used_names:
+                    candidate = "%s-%d" % (name, suffix)
+                    suffix += 1
+                names[value] = candidate
+                used_names.add(candidate)
+            name = names[value]
             if not groups[name] and self.colnames:
                 groups[name].append(self.colnames)
             groups[name].append(row)
@@ -426,7 +438,7 @@ class Sheet(Matrix):
         :param ordereddist/list rows: a list of rows.
         """
         incoming_data = []
-        if isinstance(rows, compact.OrderedDict):
+        if isinstance(rows, dict):
             keys = rows.keys()
             for k in keys:
                 self.rownames.append(k)
@@ -464,7 +476,7 @@ class Sheet(Matrix):
         :param ordereddist/list columns: a list of columns
         """
         incoming_data = []
-        if isinstance(columns, compact.OrderedDict):
+        if isinstance(columns, dict):
             keys = columns.keys()
             for k in keys:
                 self.colnames.append(k)
