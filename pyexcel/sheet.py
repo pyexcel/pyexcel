@@ -10,6 +10,7 @@ Building on top of matrix, adding named columns and rows support
 
 import copy
 from collections import defaultdict
+from collections.abc import Iterator
 
 from pyexcel import _compact as compact
 from pyexcel import constants
@@ -571,6 +572,9 @@ class Sheet(Matrix):
         the_dict = self.to_dict()
         new_dict = OrderedDict()
         if exclusion:
+            # A membership check can exhaust an iterator on the first column.
+            if isinstance(new_ordered_columns, Iterator):
+                new_ordered_columns = set(new_ordered_columns)
             for column in the_dict.keys():
                 if column not in new_ordered_columns:
                     new_dict[column] = the_dict[column]
@@ -578,7 +582,11 @@ class Sheet(Matrix):
             for column in new_ordered_columns:
                 new_dict[column] = the_dict[column]
 
-        array = get_array(adict=new_dict)
+        if new_dict:
+            array = get_array(adict=new_dict)
+        else:
+            # The dictionary reader needs a first column to infer the shape.
+            array = [[] for _ in self.row_range()]
         return Sheet(
             array,
             name=self.name,
