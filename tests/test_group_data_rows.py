@@ -61,6 +61,7 @@ def test_grouping_by_values_that_are_not_text(values, names):
         names[1]: [["kind", "value"], [b, 2]],
     }
 
+
 def test_grouping_distinct_values_with_same_text_name_do_not_merge():
     """1 and "1" are different groups even though both name a sheet "1"."""
     sheet = Sheet([[1, "a"], ["1", "b"], [1.0, "c"], ["1-2", "d"]])
