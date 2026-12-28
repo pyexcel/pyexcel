@@ -12,6 +12,8 @@ Change log
 #. Write the files of split_a_book, extract_a_sheet_from_a_book, update_columns
    and update_rows next to an input or output file given with its folder.
 #. Keep the row names in the preview of Sheet.top.
+#. Keep distinct group values that share a text name, such as 1 and "1", in
+   separate sheets when grouping rows by column.
 #. Honor an iterator of excluded columns in Sheet.project and keep the rows when
    no columns remain.
 
