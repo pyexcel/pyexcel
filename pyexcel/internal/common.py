@@ -34,6 +34,13 @@ class SheetIterator:
         raise StopIteration
 
 
+def set_sheet_attribute(book, name, sheet):
+    """give access to a sheet by attribute, unless the book needs the name"""
+    if name in book.OWN_ATTRIBUTES or hasattr(type(book), name):
+        return
+    book.__dict__[name] = sheet
+
+
 def get_sheet_headers(sheet):
     from pyexcel.internal.generators import SheetStream
 

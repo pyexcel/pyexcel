@@ -46,6 +46,7 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - Sibling repos in the workspace (pyexcel-io, pyexcel-xlsx, ...) are the plugins used by this core.
 
 ## Notes for future tasks
+- A sheet becomes an attribute of `Book` and `BookStream` through `internal/common.py:set_sheet_attribute`, which skips the names the book itself uses (`OWN_ATTRIBUTES` and class attributes). List any new instance attribute in `OWN_ATTRIBUTES`.
 - Changelog: `changelog.yml` newest first; unreleased -> `date: tbd`; actions `added|updated|removed|fixed`.
 - Matrix/Sheet changes: check `internal/sheets/*` and `tests/` for row/column/series behavior.
 - New output/input format attribute (e.g. `sheet.xyz`) comes from plugin registration, not hardcoding in Sheet.
