@@ -2,7 +2,7 @@ name: pyexcel
 organisation: pyexcel
 releases:
 - changes:
-  - action: fixed
+  - action: Updated
     details:
     - Accept a plain dict, not only an OrderedDict, when extending named rows or columns.
     - Clamp region cut corners to the sheet bounds instead of raising or wrapping.
@@ -12,11 +12,9 @@ releases:
     - Read a book that has a sheet named after an attribute of the book, such as `sheets` or `filename`.
     - Keep distinct group values that share a text name, such as 1 and "1", in separate sheets when grouping rows by column.
     - Honor an iterator of excluded columns in Sheet.project and keep the rows when no columns remain.
-  - action: updated
-    details:
     - Release the SQLite database before removing it in the SQLAlchemy import example on Windows.
   version: 0.7.10
-  date: tbd
+  date: 28.12.2026
 - changes:
   - action: updated
     details:
