@@ -2,6 +2,7 @@ import copy
 import unittest
 
 from pyexcel import Sheet, load_from_dict, load_from_records
+from pyexcel.internal.sheets import Matrix
 
 from .nose_tools import eq_, raises
 
@@ -250,6 +251,32 @@ class TestSheetRegion:
             [51, 52, 53, 54, 55, 56, 57],
         ]
         assert expected == s.to_array()
+
+    def test_paste_columns_beyond_right_edge(self):
+        s = Matrix([[1, 2], [3, 4]])
+        s.paste([0, 4], columns=[[8, 9]])
+        assert s.to_array() == [[1, 2, "", "", 8], [3, 4, "", "", 9]]
+
+    def test_paste_rows_beyond_right_edge(self):
+        s = Matrix([[1, 2], [3, 4]])
+        s.paste([0, 3], rows=[[8, 9]])
+        assert s.to_array() == [[1, 2, "", 8, 9], [3, 4, "", "", ""]]
+
+    def test_paste_columns_below_bottom_edge(self):
+        s = Matrix([[1, 2], [3, 4]])
+        s.paste([3, 0], columns=[[8, 9]])
+        assert s.to_array() == [[1, 2], [3, 4], ["", ""], [8, ""], [9, ""]]
+
+    def test_paste_rows_and_columns_agree_at_any_corner(self):
+        for row in range(5):
+            for column in range(5):
+                by_rows = Matrix([[1, 2], [3, 4]])
+                by_rows.paste([row, column], rows=[[6, 7], [8, 9]])
+                by_columns = Matrix([[1, 2], [3, 4]])
+                by_columns.paste([row, column], columns=[[6, 8], [7, 9]])
+                corner = by_rows.region([row, column], [row + 2, column + 2])
+                assert corner == [[6, 7], [8, 9]]
+                assert by_rows.to_array() == by_columns.to_array()
 
 
 class TestLoadingFunction(unittest.TestCase):
