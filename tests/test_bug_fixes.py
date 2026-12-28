@@ -619,3 +619,25 @@ def test_issue_250():
 
     s = p.Sheet()
     deepcopy(s)
+
+
+def test_none_empties_a_cell():
+    sheet = p.Sheet([["a", "b"], ["n/a", 1], [2, 3]])
+    sheet[0, 0] = None
+    eq_(sheet.array, [["", "b"], ["n/a", 1], [2, 3]])
+    sheet.column[1] = [None, 4, None]
+    eq_(sheet.array, [["", ""], ["n/a", 4], [2, ""]])
+    sheet.paste((2, 0), rows=[[None, 5]])
+    eq_(sheet.array, [["", ""], ["n/a", 4], ["", 5]])
+    sheet.map(lambda value: None if value == "n/a" else value)
+    eq_(sheet.array, [["", ""], ["", 4], ["", 5]])
+    sheet[3, 1] = None
+    eq_(sheet.array, [["", ""], ["", 4], ["", 5], ["", ""]])
+
+
+def test_format_function_returning_none():
+    sheet = p.Sheet([["n/a", 1], [2, "n/a"]])
+    sheet.column.format(0, lambda v: None if v == "n/a" else v)
+    eq_(sheet.array, [["", 1], [2, "n/a"]])
+    sheet.row.format(1, lambda v: None if v == "n/a" else v)
+    eq_(sheet.array, [["", 1], [2, ""]])

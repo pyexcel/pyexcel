@@ -28,6 +28,7 @@ releases:
     - Release the raw row before yielding an iget_records record and drop the previous record before reading another row.
     - Keep values in the selected column when a negative index assignment adds rows.
     - Return no records from get_records and an empty dictionary from get_dict for an empty source instead of raising IndexError.
+    - Empty the cell when None is assigned to it instead of keeping the old value.
   - action: fixed
     details:
     - Keep the first data row when appending a named sheet's columns to a named sheet.

@@ -55,3 +55,4 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - `core.iget_records` reads the header once, then iterates the remaining rows directly. Using `enumerate` here can retain a raw row while the generator is suspended. The generator drops its previous record before asking the source for another row.
 - `Matrix.set_column_at` resolves negative column indices before writing so appended rows use the same column as existing rows. Other cells in new rows are padded with empty strings.
 - `Sheet` keeps an empty source without names: `name_columns_by_row`/`name_rows_by_column` do nothing, `to_records` yields nothing and `to_dict` returns `{}`. A sheet with data still raises for a wrong index or missing names.
+- `Matrix.cell_value` reads only when `new_value` is not given. Writing `None` empties the cell, matching how `uniform` loads `None`.
