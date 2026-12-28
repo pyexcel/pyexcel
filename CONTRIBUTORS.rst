@@ -28,8 +28,8 @@ In alphabetical order:
 * `SleepyBeethoven <https://github.com/SleepyBeethoven>`_
 * `Thomas-designer33 <https://github.com/Thomas-designer33>`_
 * `Wang Xizhang <https://github.com/codeofwxz>`_
-* `waya <https://github.com/wycoding>`_
 * `Wesley A. Cheng <https://github.com/wesleyacheng>`_
 * `William Jamir Silva <https://github.com/williamjamir>`_
+* `wycoding <https://github.com/wycoding>`_
 * `xieliii <https://github.com/xieliii>`_
 * `Yoshihito Shinnaka <https://github.com/lkjsxc>`_
