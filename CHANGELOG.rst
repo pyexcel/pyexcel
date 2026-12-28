@@ -1,10 +1,10 @@
 Change log
 ================================================================================
 
-0.7.10 - tbd
+0.7.10 - 28.12.2026
 --------------------------------------------------------------------------------
 
-**fixed**
+**Updated**
 
 #. Accept a plain dict, not only an OrderedDict, when extending named rows or
    columns.
@@ -20,9 +20,6 @@ Change log
    separate sheets when grouping rows by column.
 #. Honor an iterator of excluded columns in Sheet.project and keep the rows when
    no columns remain.
-
-**updated**
-
 #. Release the SQLite database before removing it in the SQLAlchemy import
    example on Windows.
 
