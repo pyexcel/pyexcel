@@ -85,6 +85,14 @@ class TestSheetRow(unittest.TestCase):
         s.row += data
         assert s.row["Row 5"] == [10, 11, 12]
 
+    def test_rows_set_by_slice_are_independent(self):
+        s = Sheet([[1, 2], [3, 4], [5, 6]])
+        content = [0, 0]
+        s.row[0:2] = content
+        s[0, 0] = 9
+        eq_(s.to_array(), [[9, 0], [0, 0], [5, 6]])
+        eq_(content, [0, 0])
+
     def test_dot_notation(self):
         s = Sheet(self.data, "test")
         s.name_rows_by_column(0)
