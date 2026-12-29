@@ -9,7 +9,7 @@ Building on top of matrix, adding named columns and rows support
 """
 
 import copy
-from itertools import chain, repeat
+from itertools import chain, islice, repeat
 from collections import defaultdict
 from collections.abc import Iterator
 
@@ -498,33 +498,28 @@ class Sheet(Matrix):
 
     def to_records(self, custom_headers=None):
         """
-        Make an array of dictionaries
-
-        It takes the first row as keys and the rest of
-        the rows as values. Then zips keys and row values
-        per each row. This is particularly helpful for
-        database operations.
+        Yield one dictionary per row using column names as keys.
+        If only rows are named, yield one dictionary per column instead.
+        Custom headers replace the keys for every record, even when
+        supplied as an iterator.
         """
-        if len(self.colnames) > 0:
-            if custom_headers:
-                headers = custom_headers
-            else:
-                headers = self.colnames
-            for row in self.rows():
-                the_dict = OrderedDict(zip(headers, row))
-                yield the_dict
-
-        elif len(self.rownames) > 0:
-            if custom_headers:
-                headers = custom_headers
-            else:
-                headers = self.rownames
-            for column in self.columns():
-                the_dict = OrderedDict(zip(headers, column))
-                yield the_dict
-
-        elif not self._is_empty():
+        if self.colnames:
+            headers = custom_headers or self.colnames
+            records = self.rows()
+            width = self.number_of_columns()
+        elif self.rownames:
+            headers = custom_headers or self.rownames
+            records = self.columns()
+            width = self.number_of_rows()
+        elif self._is_empty():
+            return
+        else:
             raise ValueError(constants.MESSAGE_DATA_ERROR_NO_SERIES)
+
+        if isinstance(headers, Iterator):
+            headers = tuple(islice(headers, width))
+        for values in records:
+            yield OrderedDict(zip(headers, values))
 
     def project(self, new_ordered_columns, exclusion=False):
         """
