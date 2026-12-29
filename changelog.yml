@@ -20,6 +20,7 @@ releases:
     details:
     - Append values past the last row when set_column_at starts at a negative row index.
     - Keep the requested rows and columns when selecting by negative indices or an iterator.
+    - Preserve all values under repeated column names in iget_records.
     - Keep rows without a name in Sheet.to_array and CSV exports.
   version: unreleased
   date: tbd

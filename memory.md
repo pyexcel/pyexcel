@@ -55,6 +55,7 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - `Sheet` filters deletion indices before passing them to `Matrix` so an index before the start cannot wrap twice and delete data without its label.
 - `Sheet.to_array()` exports every data row, padding missing row names with empty strings and ignoring extra names. This also applies to CSV exports.
 - `core.iget_records` reads the header once, then iterates the remaining rows directly. Using `enumerate` here can retain a raw row while the generator is suspended. The generator drops its previous record before asking the source for another row.
-- `Matrix.set_column_at` resolves negative column and starting row indices before writing. Values past the last row append in the same column, with other cells padded with empty strings.
+- `core.iget_records` and `sheet.make_names_unique` share `_deduplicate_names` to suffix duplicate headers. Only the sheet path converts names to stripped strings.
+- `Matrix.set_column_at` resolves negative column indices before writing so appended rows use the same column as existing rows. Other cells in new rows are padded with empty strings.
 - `Sheet` keeps an empty source without names: `name_columns_by_row`/`name_rows_by_column` do nothing, `to_records` yields nothing and `to_dict` returns `{}`. A sheet with data still raises for a wrong index or missing names.
 - `Sheet.project(..., exclusion=True)` collects a one-shot iterator of column names before checking membership. The result keeps the sheet order. A projection with no columns keeps the empty rows and any row names.
