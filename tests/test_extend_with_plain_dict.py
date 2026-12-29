@@ -47,3 +47,32 @@ def test_extend_named_rows_with_plain_dict(extend):
 
     assert result.rownames == ["x", "y", "w", "z"]
     assert result.to_array() == [["x", 1], ["y", 2], ["w", 3], ["z", 4]]
+
+
+def test_extend_columns_preserves_duplicate_labels_in_exports():
+    sheet = Sheet([["amount", "amount-1"], [100, 20]], name_columns_by_row=0)
+
+    sheet.extend_columns({"amount": [30]})
+
+    assert list(sheet.to_records()) == [
+        {"amount": 100, "amount-1": 20, "amount-2": 30}
+    ]
+    assert sheet.to_dict() == {
+        "amount": [100],
+        "amount-1": [20],
+        "amount-2": [30],
+    }
+
+
+def test_extend_rows_preserves_duplicate_labels_in_exports():
+    sheet = row_sheet()
+
+    sheet.row += {"x": [3], "x-1": [4]}
+
+    assert sheet.rownames == ["x", "y", "x-2", "x-1"]
+    assert sheet.to_dict(row=True) == {
+        "x": [1],
+        "y": [2],
+        "x-2": [3],
+        "x-1": [4],
+    }

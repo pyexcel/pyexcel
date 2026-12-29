@@ -438,13 +438,9 @@ class Sheet(Matrix):
 
         :param ordereddist/list rows: a list of rows.
         """
-        incoming_data = []
         if isinstance(rows, dict):
-            keys = rows.keys()
-            for k in keys:
-                self.rownames.append(k)
-                incoming_data.append(rows[k])
-            Matrix.extend_rows(self, incoming_data)
+            Matrix.extend_rows(self, list(rows.values()))
+            self.rownames = self.rownames + list(rows)
         elif len(self.rownames) > 0:
             raise TypeError(
                 constants.MESSAGE_DATA_ERROR_ORDEREDDICT_IS_EXPECTED,
@@ -476,13 +472,9 @@ class Sheet(Matrix):
 
         :param ordereddist/list columns: a list of columns
         """
-        incoming_data = []
         if isinstance(columns, dict):
-            keys = columns.keys()
-            for k in keys:
-                self.colnames.append(k)
-                incoming_data.append(columns[k])
-            Matrix.extend_columns(self, incoming_data)
+            Matrix.extend_columns(self, list(columns.values()))
+            self.colnames = self.colnames + list(columns)
         elif len(self.colnames) > 0:
             raise TypeError(
                 constants.MESSAGE_DATA_ERROR_ORDEREDDICT_IS_EXPECTED,
