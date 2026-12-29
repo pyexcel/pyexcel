@@ -108,7 +108,7 @@ class Matrix(SheetMeta):
         """Update a row data range"""
         nrows = self.number_of_rows()
         if row_index < nrows:
-            self.__array[row_index] = data_array
+            self.__array[row_index] = list(data_array)
             if len(data_array) != self.number_of_columns():
                 self.__width, self.__array = uniform(self.__array)
         else:
