@@ -79,17 +79,20 @@ def test_column_assignment_below_lower_bound_leaves_sheet_unchanged(values):
     assert sheet.array == [[1, 2], [3, 4]]
 
 
-@pytest.mark.parametrize("starting", [-1, -2, -3])
-def test_set_column_negative_start_matches_positive(starting):
-    data = [["A", 1], ["B", 2], ["C", 3]]
-    sheet = Sheet(data)
-    expected = sheet.clone()
-    values = [10, 20, 30, 40]
+@pytest.mark.parametrize(
+    "starting, expected",
+    [
+        (-1, [["A", 1], ["B", 2], ["C", 10], ["", 20], ["", 30], ["", 40]]),
+        (-2, [["A", 1], ["B", 10], ["C", 20], ["", 30], ["", 40]]),
+        (-3, [["A", 10], ["B", 20], ["C", 30], ["", 40]]),
+    ],
+)
+def test_set_column_negative_start(starting, expected):
+    sheet = Sheet([["A", 1], ["B", 2], ["C", 3]])
 
-    sheet.set_column_at(-1, values, starting=starting)
-    expected.set_column_at(-1, values, starting=starting + 3)
+    sheet.set_column_at(-1, [10, 20, 30, 40], starting=starting)
 
-    assert sheet.array == expected.array
+    assert sheet.array == expected
 
 
 @pytest.mark.parametrize("values", [[], [3]])
