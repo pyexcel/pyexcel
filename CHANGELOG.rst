@@ -14,6 +14,11 @@ Change log
    iterator.
 #. Preserve all values under repeated column names in iget_records.
 #. Keep rows without a name in Sheet.to_array and CSV exports.
+#. Keep the requested rows and columns when selecting by negative indices or an
+   iterator.
+#. Reuse custom headers supplied as an iterator for every record in
+   Sheet.to_records.
+#. Keep rows without a name in Sheet.to_array and CSV exports.
 
 0.7.10 - 28.12.2026
 --------------------------------------------------------------------------------
