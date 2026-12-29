@@ -369,3 +369,16 @@ class TestSheetFormatter(TestCase):
 
     def tearDown(self):
         clean_up_files([self.testfile])
+
+
+class TestNonFiniteToIntFormat:
+    def test_string_overflow_to_int_keeps_original(self):
+        for value in ("1e400", "-1e400", "inf", "-inf"):
+            assert formatters.to_format(int, value) == value
+
+    def test_float_nonfinite_to_int_keeps_original(self):
+        import math
+
+        for value in (math.inf, -math.inf, math.nan):
+            result = formatters.to_format(int, value)
+            assert result == value or (math.isnan(value) and math.isnan(result))
