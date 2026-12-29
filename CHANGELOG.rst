@@ -16,6 +16,8 @@ Change log
 #. Keep rows without a name in Sheet.to_array and CSV exports.
 #. Keep the requested rows and columns when selecting by negative indices or an
    iterator.
+#. Copy the values when a row is assigned, so rows set through a slice no longer
+   change together.
 #. Reuse custom headers supplied as an iterator for every record in
    Sheet.to_records.
 #. Keep rows without a name in Sheet.to_array and CSV exports.
