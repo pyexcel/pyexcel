@@ -26,7 +26,7 @@ def string_to_format(value, target_format):
         try:
             ret = float(value)
             ret = int(ret)
-        except ValueError:
+        except (ValueError, OverflowError):
             ret = value
     else:
         ret = value
@@ -37,7 +37,10 @@ def string_to_format(value, target_format):
 def float_to_format(value, target_format):
     """Convert float to specified format"""
     if target_format == int:
-        ret = int(value)
+        try:
+            ret = int(value)
+        except (ValueError, OverflowError):
+            ret = value
     elif target_format == str:
         ret = str(value)
     else:
