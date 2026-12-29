@@ -18,6 +18,7 @@ releases:
 - changes:
   - action: updated
     details:
+    - Keep duplicate labels distinct when extending named rows or columns with a dictionary so exports retain all values.
     - Keep the requested rows and columns when selecting by negative indices or an iterator.
   version: unreleased
   date: tbd
