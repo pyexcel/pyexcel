@@ -9,6 +9,7 @@ Building on top of matrix, adding named columns and rows support
 """
 
 import copy
+from itertools import chain, islice, repeat
 from collections import defaultdict
 from collections.abc import Iterator
 
@@ -437,13 +438,9 @@ class Sheet(Matrix):
 
         :param ordereddist/list rows: a list of rows.
         """
-        incoming_data = []
         if isinstance(rows, dict):
-            keys = rows.keys()
-            for k in keys:
-                self.rownames.append(k)
-                incoming_data.append(rows[k])
-            Matrix.extend_rows(self, incoming_data)
+            Matrix.extend_rows(self, list(rows.values()))
+            self.rownames = self.rownames + list(rows)
         elif len(self.rownames) > 0:
             raise TypeError(
                 constants.MESSAGE_DATA_ERROR_ORDEREDDICT_IS_EXPECTED,
@@ -475,13 +472,9 @@ class Sheet(Matrix):
 
         :param ordereddist/list columns: a list of columns
         """
-        incoming_data = []
         if isinstance(columns, dict):
-            keys = columns.keys()
-            for k in keys:
-                self.colnames.append(k)
-                incoming_data.append(columns[k])
-            Matrix.extend_columns(self, incoming_data)
+            Matrix.extend_columns(self, list(columns.values()))
+            self.colnames = self.colnames + list(columns)
         elif len(self.colnames) > 0:
             raise TypeError(
                 constants.MESSAGE_DATA_ERROR_ORDEREDDICT_IS_EXPECTED,
@@ -490,11 +483,12 @@ class Sheet(Matrix):
             Matrix.extend_columns(self, columns)
 
     def to_array(self):
-        """Returns an array after filtering"""
-        ret = []
-        ret += list(self.rows())
-        if len(self.rownames) > 0:
-            ret = [[value[0]] + value[1] for value in zip(self.rownames, ret)]
+        """Return the filtered rows, leaving missing row names blank."""
+        if self.rownames:
+            names = chain(self.rownames, repeat(constants.DEFAULT_NA))
+            ret = [[name] + row for name, row in zip(names, self.rows())]
+        else:
+            ret = list(self.rows())
         if len(self.colnames) > 0:
             if len(self.rownames) > 0:
                 ret.insert(0, [constants.DEFAULT_NA] + self.colnames)
@@ -504,33 +498,28 @@ class Sheet(Matrix):
 
     def to_records(self, custom_headers=None):
         """
-        Make an array of dictionaries
-
-        It takes the first row as keys and the rest of
-        the rows as values. Then zips keys and row values
-        per each row. This is particularly helpful for
-        database operations.
+        Yield one dictionary per row using column names as keys.
+        If only rows are named, yield one dictionary per column instead.
+        Custom headers replace the keys for every record, even when
+        supplied as an iterator.
         """
-        if len(self.colnames) > 0:
-            if custom_headers:
-                headers = custom_headers
-            else:
-                headers = self.colnames
-            for row in self.rows():
-                the_dict = OrderedDict(zip(headers, row))
-                yield the_dict
-
-        elif len(self.rownames) > 0:
-            if custom_headers:
-                headers = custom_headers
-            else:
-                headers = self.rownames
-            for column in self.columns():
-                the_dict = OrderedDict(zip(headers, column))
-                yield the_dict
-
-        elif not self._is_empty():
+        if self.colnames:
+            headers = custom_headers or self.colnames
+            records = self.rows()
+            width = self.number_of_columns()
+        elif self.rownames:
+            headers = custom_headers or self.rownames
+            records = self.columns()
+            width = self.number_of_rows()
+        elif self._is_empty():
+            return
+        else:
             raise ValueError(constants.MESSAGE_DATA_ERROR_NO_SERIES)
+
+        if isinstance(headers, Iterator):
+            headers = tuple(islice(headers, width))
+        for values in records:
+            yield OrderedDict(zip(headers, values))
 
     def project(self, new_ordered_columns, exclusion=False):
         """
@@ -699,10 +688,18 @@ def make_names_unique(alist):
             item = str(item)
         normalized.append(item.strip())
 
-    reserved = set(normalized)
+    return _deduplicate_names(normalized)
+
+
+def _deduplicate_names(names):
+    """Suffix repeated keys without taking names from later columns."""
+    reserved = set(names)
+    if len(reserved) == len(names):
+        return names
+
     duplicates = {}
     new_names = []
-    for item in normalized:
+    for item in names:
         if item in duplicates:
             suffix = duplicates[item] + 1
             candidate = "%s-%d" % (item, suffix)

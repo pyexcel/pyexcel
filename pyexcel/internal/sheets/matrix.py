@@ -108,7 +108,7 @@ class Matrix(SheetMeta):
         """Update a row data range"""
         nrows = self.number_of_rows()
         if row_index < nrows:
-            self.__array[row_index] = data_array
+            self.__array[row_index] = list(data_array)
             if len(data_array) != self.number_of_columns():
                 self.__width, self.__array = uniform(self.__array)
         else:
@@ -206,15 +206,17 @@ class Matrix(SheetMeta):
 
         :param int column_index: negative indices count from the end
         :param list data_array: values to write
-        :param int starting: first row to update
-        :raises IndexError: if column_index is out of range or starting
-                            is at or beyond the row count
+        :param int starting: first row to update, counting from the end
+                             for negative values
+        :raises IndexError: if column_index or starting is out of range
         """
         nrows = self.number_of_rows()
         ncolumns = self.number_of_columns()
         if column_index < 0:
             column_index += ncolumns
-        if 0 <= column_index < ncolumns and starting < nrows:
+        if starting < 0:
+            starting += nrows
+        if 0 <= column_index < ncolumns and 0 <= starting < nrows:
             real_len = len(data_array) + starting
             end = min(real_len, nrows)
             for i in range(starting, end):

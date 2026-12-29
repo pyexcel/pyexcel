@@ -85,3 +85,27 @@ def test_project_excludes_every_column():
 
     assert projected.colnames == []
     assert projected.to_array() == [["x"], ["y"]]
+
+
+def test_to_records_reuses_custom_headers_after_transpose():
+    sheet = Sheet([[1, 0], [3, 4], [5, 6]], colnames=["A", "B"])
+    sheet.transpose()
+
+    records = sheet.to_records(name.lower() for name in sheet.rownames)
+
+    assert list(records) == [
+        {"a": 1, "b": 0},
+        {"a": 3, "b": 4},
+        {"a": 5, "b": 6},
+    ]
+
+
+def test_to_records_reads_only_one_set_of_custom_headers():
+    sheet = Sheet([[1, 2], [3, 4]], colnames=["A", "B"])
+    headers = iter(["x", "y", "unused"])
+
+    assert list(sheet.to_records(headers)) == [
+        {"x": 1, "y": 2},
+        {"x": 3, "y": 4},
+    ]
+    assert next(headers) == "unused"

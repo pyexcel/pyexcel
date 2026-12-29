@@ -13,7 +13,7 @@ import re
 from pyexcel import constants
 from pyexcel import docstrings as docs
 from pyexcel.book import Book, to_book
-from pyexcel.sheet import Sheet
+from pyexcel.sheet import Sheet, _deduplicate_names
 from pyexcel._compact import OrderedDict, append_doc, zip_longest
 from pyexcel.internal import core as sources
 
@@ -213,11 +213,14 @@ def iget_records(custom_headers=None, **keywords):
     footprint but requires the headers to be in the first row. And the
     data matrix should be of equal length. It should consume less memory
     and should work well with large files.
+
+    Repeated headers get numeric suffixes, skipping existing names.
+    For example, "price,price,price-1" gives "price", "price-2", "price-1".
     """
     sheet_stream = sources.get_sheet_stream(on_demand=True, **keywords)
     # enumerate can retain the last row even after deleting its local name.
     rows = iter(sheet_stream.payload)
-    headers = next(rows, None)
+    headers = _deduplicate_names(list(next(rows, ())))
     for row in rows:
         if custom_headers:
             tmp_dict = dict(
