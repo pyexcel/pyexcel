@@ -1,5 +1,5 @@
 import pytest
-from pyexcel import Sheet
+from pyexcel import Sheet, iget_records
 from pyexcel.sheet import make_names_unique
 
 
@@ -33,3 +33,31 @@ def test_unique_row_names_keep_all_record_values():
     sheet = Sheet([["a", 1], ["a", 2], ["a-1", 3]], name_rows_by_column=0)
     record = next(sheet.to_records())
     assert list(record.items()) == [("a", 1), ("a-2", 2), ("a-1", 3)]
+
+
+def test_iget_records_preserves_duplicate_columns_across_rows():
+    records = iget_records(
+        file_type="csv", file_content="price,price,price-1\n5,7,11\n8,10,13\n"
+    )
+    assert [list(record.items()) for record in records] == [
+        [("price", 5), ("price-2", 7), ("price-1", 11)],
+        [("price", 8), ("price-2", 10), ("price-1", 13)],
+    ]
+
+
+def test_iget_records_can_select_duplicate_columns_by_name():
+    records = iget_records(
+        array=[["x", "x", "x"], [1, 2, 3]], custom_headers=["x-2", "x"]
+    )
+    assert list(next(records).items()) == [("x-2", 3), ("x", 1)]
+
+
+def test_iget_records_keeps_original_header_types_and_whitespace():
+    records = iget_records(array=[[1, "1", " x ", "x", "x"], [2, 3, 4, 5, 6]])
+    assert list(next(records).items()) == [
+        (1, 2),
+        ("1", 3),
+        (" x ", 4),
+        ("x", 5),
+        ("x-1", 6),
+    ]

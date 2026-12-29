@@ -2,6 +2,19 @@ name: pyexcel
 organisation: pyexcel
 releases:
 - changes:
+  - action: updated
+    details:
+    - Keep duplicate labels distinct when extending named rows or columns with a dictionary so exports retain all values.
+    - Append values past the last row when set_column_at starts at a negative row index.
+    - Keep the requested rows and columns when selecting by negative indices or an iterator.
+    - Preserve all values under repeated column names in iget_records.
+    - Keep rows without a name in Sheet.to_array and CSV exports.
+    - Keep the requested rows and columns when selecting by negative indices or an iterator.
+    - Reuse custom headers supplied as an iterator for every record in Sheet.to_records.
+    - Keep rows without a name in Sheet.to_array and CSV exports.
+  version: 0.7.11
+  date: 29.12.2026
+- changes:
   - action: Updated
     details:
     - Accept a plain dict, not only an OrderedDict, when extending named rows or columns.
@@ -15,14 +28,6 @@ releases:
     - Release the SQLite database before removing it in the SQLAlchemy import example on Windows.
   version: 0.7.10
   date: 28.12.2026
-- changes:
-  - action: updated
-    details:
-    - Keep the requested rows and columns when selecting by negative indices or an iterator.
-    - Reuse custom headers supplied as an iterator for every record in Sheet.to_records.
-    - Keep rows without a name in Sheet.to_array and CSV exports.
-  version: unreleased
-  date: tbd
 - changes:
   - action: updated
     details:
