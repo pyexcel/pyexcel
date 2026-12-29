@@ -19,6 +19,7 @@ releases:
   - action: updated
     details:
     - Keep the requested rows and columns when selecting by negative indices or an iterator.
+    - Preserve all values under repeated column names in iget_records.
   version: unreleased
   date: tbd
 - changes:

@@ -699,10 +699,18 @@ def make_names_unique(alist):
             item = str(item)
         normalized.append(item.strip())
 
-    reserved = set(normalized)
+    return _deduplicate_names(normalized)
+
+
+def _deduplicate_names(names):
+    """Suffix repeated keys without taking names from later columns."""
+    reserved = set(names)
+    if len(reserved) == len(names):
+        return names
+
     duplicates = {}
     new_names = []
-    for item in normalized:
+    for item in names:
         if item in duplicates:
             suffix = duplicates[item] + 1
             candidate = "%s-%d" % (item, suffix)
