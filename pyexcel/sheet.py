@@ -9,6 +9,7 @@ Building on top of matrix, adding named columns and rows support
 """
 
 import copy
+from itertools import chain, repeat
 from collections import defaultdict
 from collections.abc import Iterator
 
@@ -482,11 +483,12 @@ class Sheet(Matrix):
             Matrix.extend_columns(self, columns)
 
     def to_array(self):
-        """Returns an array after filtering"""
-        ret = []
-        ret += list(self.rows())
-        if len(self.rownames) > 0:
-            ret = [[value[0]] + value[1] for value in zip(self.rownames, ret)]
+        """Return the filtered rows, leaving missing row names blank."""
+        if self.rownames:
+            names = chain(self.rownames, repeat(constants.DEFAULT_NA))
+            ret = [[name] + row for name, row in zip(names, self.rows())]
+        else:
+            ret = list(self.rows())
         if len(self.colnames) > 0:
             if len(self.rownames) > 0:
                 ret.insert(0, [constants.DEFAULT_NA] + self.colnames)
@@ -691,10 +693,18 @@ def make_names_unique(alist):
             item = str(item)
         normalized.append(item.strip())
 
-    reserved = set(normalized)
+    return _deduplicate_names(normalized)
+
+
+def _deduplicate_names(names):
+    """Suffix repeated keys without taking names from later columns."""
+    reserved = set(names)
+    if len(reserved) == len(names):
+        return names
+
     duplicates = {}
     new_names = []
-    for item in normalized:
+    for item in names:
         if item in duplicates:
             suffix = duplicates[item] + 1
             candidate = "%s-%d" % (item, suffix)

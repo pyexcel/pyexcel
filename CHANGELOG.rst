@@ -28,8 +28,12 @@ unreleased - tbd
 
 **updated**
 
+#. Append values past the last row when set_column_at starts at a negative row
+   index.
 #. Keep the requested rows and columns when selecting by negative indices or an
    iterator.
+#. Preserve all values under repeated column names in iget_records.
+#. Keep rows without a name in Sheet.to_array and CSV exports.
 
 0.7.9 - 27.12.2026
 --------------------------------------------------------------------------------
