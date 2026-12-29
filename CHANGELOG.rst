@@ -1,6 +1,20 @@
 Change log
 ================================================================================
 
+0.7.11 - 29.12.2026
+--------------------------------------------------------------------------------
+
+**updated**
+
+#. Keep duplicate labels distinct when extending named rows or columns with a
+   dictionary so exports retain all values.
+#. Append values past the last row when set_column_at starts at a negative row
+   index.
+#. Keep the requested rows and columns when selecting by negative indices or an
+   iterator.
+#. Preserve all values under repeated column names in iget_records.
+#. Keep rows without a name in Sheet.to_array and CSV exports.
+
 0.7.10 - 28.12.2026
 --------------------------------------------------------------------------------
 
@@ -22,18 +36,6 @@ Change log
    no columns remain.
 #. Release the SQLite database before removing it in the SQLAlchemy import
    example on Windows.
-
-unreleased - tbd
---------------------------------------------------------------------------------
-
-**updated**
-
-#. Append values past the last row when set_column_at starts at a negative row
-   index.
-#. Keep the requested rows and columns when selecting by negative indices or an
-   iterator.
-#. Preserve all values under repeated column names in iget_records.
-#. Keep rows without a name in Sheet.to_array and CSV exports.
 
 0.7.9 - 27.12.2026
 --------------------------------------------------------------------------------
