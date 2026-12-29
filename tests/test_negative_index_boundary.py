@@ -77,3 +77,24 @@ def test_column_assignment_below_lower_bound_leaves_sheet_unchanged(values):
     with pytest.raises(IndexError):
         sheet.column[-3] = values
     assert sheet.array == [[1, 2], [3, 4]]
+
+
+@pytest.mark.parametrize("starting", [-1, -2, -3])
+def test_set_column_negative_start_matches_positive(starting):
+    data = [["A", 1], ["B", 2], ["C", 3]]
+    sheet = Sheet(data)
+    expected = sheet.clone()
+    values = [10, 20, 30, 40]
+
+    sheet.set_column_at(-1, values, starting=starting)
+    expected.set_column_at(-1, values, starting=starting + 3)
+
+    assert sheet.array == expected.array
+
+
+@pytest.mark.parametrize("values", [[], [3]])
+def test_set_column_start_before_first_row(values):
+    sheet = Sheet([[1], [2]])
+    with pytest.raises(IndexError):
+        sheet.set_column_at(0, values, starting=-3)
+    assert sheet.array == [[1], [2]]
