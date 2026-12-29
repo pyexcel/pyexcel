@@ -53,6 +53,7 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - Row and column slicing shares `internal/sheets/_shared.py`: reversed or negative-bound slices follow Python normalization, a zero step raises, and forward slices retain the existing equal-bound single-index behavior.
 - Row.select and Column.select resolve names and negative positions in one pass before filtering in sheet order. Empty selections keep nothing, and a single string denotes one name.
 - `Sheet` filters deletion indices before passing them to `Matrix` so an index before the start cannot wrap twice and delete data without its label.
+- `Sheet.to_array()` exports every data row, padding missing row names with empty strings and ignoring extra names. This also applies to CSV exports.
 - `core.iget_records` reads the header once, then iterates the remaining rows directly. Using `enumerate` here can retain a raw row while the generator is suspended. The generator drops its previous record before asking the source for another row.
 - `Matrix.set_column_at` resolves negative column indices before writing so appended rows use the same column as existing rows. Other cells in new rows are padded with empty strings.
 - `Sheet` keeps an empty source without names: `name_columns_by_row`/`name_rows_by_column` do nothing, `to_records` yields nothing and `to_dict` returns `{}`. A sheet with data still raises for a wrong index or missing names.
