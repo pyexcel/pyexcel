@@ -1,7 +1,7 @@
 import datetime
 from unittest import TestCase
 
-from pyexcel import SeriesReader, save_as, get_sheet
+from pyexcel import Sheet, SeriesReader, save_as, get_sheet
 from pyexcel.internal.sheets import formatters
 
 from .base import clean_up_files
@@ -13,6 +13,21 @@ def increase_func(x):
 
 def increase_float_func(x):
     return float(x) + 1
+
+
+def test_format_negative_indices_in_lists():
+    sheet = Sheet([[1, 2], [3, 4]])
+    sheet.row.format([-1, 1], increase_func)
+    assert sheet.to_array() == [[1, 2], [4, 5]]
+    sheet.column.format([-1], str)
+    assert sheet.to_array() == [[1, "2"], [4, "5"]]
+
+
+def test_format_empty_list_on_named_sheet():
+    sheet = Sheet([[1]], rownames=["A"], colnames=["B"])
+    sheet.row.format([], str)
+    sheet.column.format([], str)
+    assert sheet[0, 0] == 1
 
 
 class TestToFormatFunction:
