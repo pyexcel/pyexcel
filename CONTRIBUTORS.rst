@@ -11,6 +11,7 @@ In alphabetical order:
 * `Chris Hill-Scott <https://github.com/quis>`_
 * `Dipak Chaudhari <https://github.com/dchaudhari7177>`_
 * `Enzo Laurenceau -- Lhérisson <https://github.com/EnzoLaurenceau>`_
+* `Geng <https://github.com/geng001>`_
 * `grumpyboomer <https://github.com/grumpyboomer>`_
 * `J Harley <https://github.com/julzhk>`_
 * `Joel Nothman <https://github.com/jnothman>`_
@@ -23,13 +24,12 @@ In alphabetical order:
 * `Nash Aschenbath <https://github.com/Aschenbath>`_
 * `Orxan Mammadov <https://github.com/orxanmammadov>`_
 * `peterolkhov <https://github.com/peterolkhov>`_
-* `Simeon Visser <https://github.com/svisser>`_
 * `Simon Allen <https://github.com/garfunkel>`_
 * `simon klemenc <https://github.com/hiaselhans>`_
 * `SleepyBeethoven <https://github.com/SleepyBeethoven>`_
-* `talentlesssghoul <https://github.com/talentlesssghoul>`_
 * `Thomas-designer33 <https://github.com/Thomas-designer33>`_
 * `Wang Xizhang <https://github.com/codeofwxz>`_
 * `Wesley A. Cheng <https://github.com/wesleyacheng>`_
 * `William Jamir Silva <https://github.com/williamjamir>`_
+* `Yang <https://github.com/wycoding>`_
 * `Yoshihito Shinnaka <https://github.com/lkjsxc>`_
