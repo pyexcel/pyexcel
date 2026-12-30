@@ -241,10 +241,9 @@ def local_uuid():
 
 
 def _unique_key(preferred, existing, base=None):
-    """Return preferred if not in existing, else return base (or preferred) s
-    uffixed with a local uuid."""
+    """Use the preferred name or suffix the base until the name is free."""
     if base is None:
         base = preferred
-    if preferred in existing:
-        return f"{base}_{local_uuid()}"
+    while preferred in existing:
+        preferred = f"{base}_{local_uuid()}"
     return preferred

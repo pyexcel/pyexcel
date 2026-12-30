@@ -47,6 +47,7 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 
 ## Notes for future tasks
 - A sheet becomes an attribute of `Book` and `BookStream` through `internal/common.py:set_sheet_attribute`, which skips the names the book itself uses (`OWN_ATTRIBUTES` and class attributes). List any new instance attribute in `OWN_ATTRIBUTES`.
+- `Book` addition checks each generated sheet name against the destination. If a suffix is taken, `_unique_key` retries with the same base so no existing sheet is overwritten.
 - Changelog: `changelog.yml` newest first; unreleased -> `date: tbd`; actions `added|updated|removed|fixed`.
 - Matrix/Sheet changes: check `internal/sheets/*` and `tests/` for row/column/series behavior.
 - New output/input format attribute (e.g. `sheet.xyz`) comes from plugin registration, not hardcoding in Sheet.
