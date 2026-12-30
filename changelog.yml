@@ -5,6 +5,7 @@ releases:
   - action: updated
     details:
     - Convert decimal.Decimal values when formatting as float instead of leaving them unchanged.
+    - Convert the names given to the Sheet constructor to unique strings, as the colnames and rownames setters do.
   version: unreleased
   date: tbd
 - changes:
