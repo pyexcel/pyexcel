@@ -109,7 +109,7 @@ class Matrix(SheetMeta):
         nrows = self.number_of_rows()
         if row_index < nrows:
             self.__array[row_index] = list(data_array)
-            if len(data_array) != self.number_of_columns():
+            if len(self.__array[row_index]) != self.number_of_columns():
                 self.__width, self.__array = uniform(self.__array)
         else:
             raise IndexError(constants.MESSAGE_INDEX_OUT_OF_RANGE)

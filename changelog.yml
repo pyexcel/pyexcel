@@ -5,6 +5,7 @@ releases:
   - action: updated
     details:
     - Convert decimal.Decimal values when formatting as float instead of leaving them unchanged.
+    - Accept iterators when assigning a row or the same values to a slice of rows.
   version: unreleased
   date: tbd
 - changes:
