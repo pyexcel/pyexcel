@@ -25,6 +25,18 @@ class TestSheetAccess(PyexcelSheetBase):
 
         self.assertEqual(value, self.sheet[cell])
 
+    def test_invalid_negative_index_does_not_expand_sheet(self):
+        rows = self.sheet.number_of_rows()
+        cols = self.sheet.number_of_columns()
+        for index in [(-rows - 1, cols), (rows, -cols - 1)]:
+            with self.assertRaises(IndexError):
+                self.sheet[index] = "invalid"
+            self.assertEqual(self.sheet.number_of_rows(), rows)
+            self.assertEqual(self.sheet.number_of_columns(), cols)
+
+        self.sheet[-rows, cols] = "new"
+        self.assertEqual(self.sheet[0, cols], "new")
+
     def test_out_of_bounds_read(self):
         with self.assertRaises(IndexError):
             self.sheet[0, 20]
