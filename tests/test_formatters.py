@@ -61,6 +61,10 @@ class TestToFormatFunction:
         n_value = formatters.to_format(int, value)
         assert n_value == value
 
+    def test_long_string_2_int_format(self):
+        for value in ("9007199254740993", "-12345678901234567890"):
+            assert str(formatters.to_format(int, value)) == value
+
     def test_decimal_2_float(self):
         n_value = formatters.to_format(float, Decimal("1.10"))
         assert isinstance(n_value, float)
