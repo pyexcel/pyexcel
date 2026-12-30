@@ -24,10 +24,13 @@ def string_to_format(value, target_format):
             ret = value
     elif target_format == int:
         try:
-            ret = float(value)
-            ret = int(ret)
+            # float has no room for more than 15 to 17 digits
+            ret = int(value)
         except ValueError:
-            ret = value
+            try:
+                ret = int(float(value))
+            except ValueError:
+                ret = value
     else:
         ret = value
 

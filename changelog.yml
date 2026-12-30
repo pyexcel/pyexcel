@@ -4,6 +4,7 @@ releases:
 - changes:
   - action: updated
     details:
+    - Keep every digit when formatting the text of a long integer as int.
     - Convert decimal.Decimal values when formatting as float instead of leaving them unchanged.
   version: unreleased
   date: tbd
