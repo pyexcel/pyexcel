@@ -22,6 +22,8 @@ Change log
    change together.
 #. Reuse custom headers supplied as an iterator for every record in
    Sheet.to_records.
+#. Use the original header position when appending columns after transposing a
+   sheet or selecting a header from the end.
 #. Keep rows without a name in Sheet.to_array and CSV exports.
 
 0.7.10 - 28.12.2026
