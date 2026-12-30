@@ -6,6 +6,7 @@ releases:
     details:
     - Convert decimal.Decimal values when formatting as float instead of leaving them unchanged.
     - Convert the names given to the Sheet constructor to unique strings, as the colnames and rownames setters do.
+    - Deduplicate generated blank headers for rows wider than the header row in iget_records so extra values do not overwrite existing columns.
   version: unreleased
   date: tbd
 - changes:

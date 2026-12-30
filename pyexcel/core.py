@@ -222,20 +222,28 @@ def iget_records(custom_headers=None, **keywords):
     rows = iter(sheet_stream.payload)
     headers = _deduplicate_names(list(next(rows, ())))
     for row in rows:
+        if len(row) > len(headers):
+            row_headers = _deduplicate_names(
+                headers + [constants.DEFAULT_NA] * (len(row) - len(headers))
+            )
+        else:
+            row_headers = headers
         if custom_headers:
             tmp_dict = dict(
-                zip_longest(headers, row, fillvalue=constants.DEFAULT_NA),
+                zip_longest(row_headers, row, fillvalue=constants.DEFAULT_NA),
             )
             del row
+            del row_headers
             ordered_dict = OrderedDict()
             for name in custom_headers:
                 ordered_dict[name] = tmp_dict[name]
             del tmp_dict
         else:
             ordered_dict = OrderedDict(
-                zip_longest(headers, row, fillvalue=constants.DEFAULT_NA),
+                zip_longest(row_headers, row, fillvalue=constants.DEFAULT_NA),
             )
             del row
+            del row_headers
         yield ordered_dict
         del ordered_dict
 
