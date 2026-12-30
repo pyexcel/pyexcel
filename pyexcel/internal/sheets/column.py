@@ -322,13 +322,17 @@ class Column(utils.CommonPropertyAmongRowNColumn):
 
     def _handle_one_formatter(self, columns, theformatter):
         new_indices = columns
-        if len(self._ref.colnames) > 0:
+        if isinstance(columns, list):
+            new_indices = utils.selected_indices(
+                columns, self._ref.number_of_columns(), self._ref.colnames
+            )
+        elif len(self._ref.colnames) > 0:
             new_indices = utils.names_to_indices(columns, self._ref.colnames)
         converter = utils.CommonPropertyAmongRowNColumn.get_converter(
             theformatter,
         )
 
-        if isinstance(new_indices, list):
+        if isinstance(columns, list):
             for rcolumn in self._ref.column_range():
                 if rcolumn in new_indices:
                     for row in self._ref.row_range():

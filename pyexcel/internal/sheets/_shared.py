@@ -113,8 +113,8 @@ def names_to_indices(names, series):
     return indices
 
 
-def unselected_indices(indices, size, names):
-    """Resolve the selection and return the positions to remove."""
+def selected_indices(indices, size, names):
+    """Resolve names and negative indices against the current axis."""
     if isinstance(indices, str):
         indices = [indices]
     selected = set()
@@ -124,6 +124,12 @@ def unselected_indices(indices, size, names):
         elif i < 0:
             i += size
         selected.add(i)
+    return selected
+
+
+def unselected_indices(indices, size, names):
+    """Resolve the selection and return the positions to remove."""
+    selected = selected_indices(indices, size, names)
     return [i for i in range(size) if i not in selected]
 
 
