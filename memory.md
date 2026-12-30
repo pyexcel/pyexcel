@@ -55,7 +55,7 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - `Sheet` filters deletion indices before passing them to `Matrix` so an index before the start cannot wrap twice and delete data without its label.
 - `Sheet.to_array()` exports every data row, padding missing row names with empty strings and ignoring extra names. This also applies to CSV exports.
 - `core.iget_records` reads the header once, then iterates the remaining rows directly. Using `enumerate` here can retain a raw row while the generator is suspended. The generator drops its previous record before asking the source for another row.
-- `core.iget_records` and `sheet.make_names_unique` share `_deduplicate_names` to suffix duplicate headers. Only the sheet path converts names to stripped strings.
+- `core.iget_records` and `sheet.make_names_unique` share `_deduplicate_names` to suffix duplicate headers. Only the sheet path converts names to stripped strings, also for the names given to the `Sheet` constructor.
 - `Matrix.set_column_at` resolves negative column indices before writing so appended rows use the same column as existing rows. Other cells in new rows are padded with empty strings.
 - Row and column formatting lists share `_shared.selected_indices` with selection so negative indices and names resolve to the same positions.
 - `Matrix.set_row_at` stores a copy of the given row. A row slice passes one list to every selected row, so storing it as is would make those rows change together.

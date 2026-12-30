@@ -161,14 +161,14 @@ class Sheet(Matrix):
             self.name_columns_by_row(name_columns_by_row)
         else:
             if colnames:
-                self.__column_names = colnames
+                self.__column_names = make_names_unique(colnames)
         if name_rows_by_column != -1:
             if rownames:
                 raise NotImplementedError(constants.MESSAGE_NOT_IMPLEMENTED_02)
             self.name_rows_by_column(name_rows_by_column)
         else:
             if rownames:
-                self.__row_names = rownames
+                self.__row_names = make_names_unique(rownames)
         if transpose_after:
             self.transpose()
 
