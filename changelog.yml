@@ -5,6 +5,7 @@ releases:
   - action: updated
     details:
     - Convert decimal.Decimal values when formatting as float instead of leaving them unchanged.
+    - Convert the names given to the Sheet constructor to unique strings, as the colnames and rownames setters do.
     - Accept iterators when assigning a row or the same values to a slice of rows.
   version: unreleased
   date: tbd
@@ -18,6 +19,7 @@ releases:
     - Preserve all values under repeated column names in iget_records.
     - Keep rows without a name in Sheet.to_array and CSV exports.
     - Keep the requested rows and columns when selecting by negative indices or an iterator.
+    - Leave sheet dimensions unchanged when a cell write fails on an invalid negative index.
     - Copy the values when a row is assigned, so rows set through a slice no longer change together.
     - Reuse custom headers supplied as an iterator for every record in Sheet.to_records.
     - Use the original header position when appending columns after transposing a sheet or selecting a header from the end.

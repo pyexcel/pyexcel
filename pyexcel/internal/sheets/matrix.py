@@ -82,7 +82,11 @@ class Matrix(SheetMeta):
         :param int column: column index which starts from 0
         :param any new_value: new value if this is to set the value
         """
-        fit = row < self.number_of_rows() and column < self.number_of_columns()
+        nrows = self.number_of_rows()
+        ncols = self.number_of_columns()
+        if row < -nrows or column < -ncols:
+            raise IndexError("Index out of range")
+        fit = row < nrows and column < ncols
         if new_value is None:
             if fit:
                 return self.__array[row][column]

@@ -8,6 +8,8 @@ unreleased - tbd
 
 #. Convert decimal.Decimal values when formatting as float instead of leaving
    them unchanged.
+#. Convert the names given to the Sheet constructor to unique strings, as the
+   colnames and rownames setters do.
 
 0.7.11 - 29.12.2026
 --------------------------------------------------------------------------------
@@ -26,6 +28,8 @@ unreleased - tbd
 #. Keep rows without a name in Sheet.to_array and CSV exports.
 #. Keep the requested rows and columns when selecting by negative indices or an
    iterator.
+#. Leave sheet dimensions unchanged when a cell write fails on an invalid
+   negative index.
 #. Copy the values when a row is assigned, so rows set through a slice no longer
    change together.
 #. Reuse custom headers supplied as an iterator for every record in

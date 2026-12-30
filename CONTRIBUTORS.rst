@@ -16,14 +16,14 @@ In alphabetical order:
 * `J Harley <https://github.com/julzhk>`_
 * `Joel Nothman <https://github.com/jnothman>`_
 * `John Vandenberg <https://github.com/jayvdb>`_
-* `lastpage-krabbypatty <https://github.com/shijinkun>`_
+* `Leo Fernández <https://github.com/leofdezzz>`_
 * `leofratu <https://github.com/leofratu>`_
 * `Linghui Zeng <https://github.com/mathsyouth>`_
 * `Mark Mayo <https://github.com/marksmayo>`_
 * `menttii <https://github.com/menttii>`_
 * `Nash Aschenbath <https://github.com/Aschenbath>`_
 * `Orxan Mammadov <https://github.com/orxanmammadov>`_
-* `peterolkhov <https://github.com/peterolkhov>`_
+* `ScrolListry <https://github.com/ScrolListry>`_
 * `Simon Allen <https://github.com/garfunkel>`_
 * `simon klemenc <https://github.com/hiaselhans>`_
 * `SleepyBeethoven <https://github.com/SleepyBeethoven>`_
