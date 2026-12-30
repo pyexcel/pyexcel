@@ -91,8 +91,8 @@ class Sheet(Matrix):
         """
         self.__column_names = []
         self.__row_names = []
-        self.__row_index = -1
-        self.__column_index = -1
+        self.__row_index = 0
+        self.__column_index = 0
         self.init(
             sheet=sheet,
             name=name,
@@ -185,6 +185,10 @@ class Sheet(Matrix):
         return self.clone()
 
     def transpose(self):
+        self.__row_index, self.__column_index = (
+            self.__column_index,
+            self.__row_index,
+        )
         self.__column_names, self.__row_names = (
             self.__row_names,
             self.__column_names,
@@ -460,8 +464,7 @@ class Sheet(Matrix):
         rows = list(rows)
         if len(self.colnames) > 0:
             if column_names is None:
-                header_index = self.__row_index if self.__row_index >= 0 else 0
-                column_names = rows.pop(header_index)
+                column_names = rows.pop(self.__row_index)
             self.__column_names = make_names_unique(
                 self.__column_names + list(column_names)
             )
