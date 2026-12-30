@@ -4,6 +4,12 @@ releases:
 - changes:
   - action: updated
     details:
+    - Preserve existing sheets when a generated name is already taken during book addition.
+  version: unreleased
+  date: tbd
+- changes:
+  - action: updated
+    details:
     - Keep duplicate labels distinct when extending named rows or columns with a dictionary so exports retain all values.
     - Append values past the last row when set_column_at starts at a negative row index.
     - Keep the requested rows and columns when selecting by negative indices or an iterator.
