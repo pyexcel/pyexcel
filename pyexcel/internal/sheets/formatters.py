@@ -35,9 +35,11 @@ def string_to_format(value, target_format):
 
 
 def float_to_format(value, target_format):
-    """Convert float to specified format"""
+    """Convert float or decimal to specified format"""
     if target_format == int:
         ret = int(value)
+    elif target_format == float:
+        ret = float(value)
     elif target_format == str:
         ret = str(value)
     else:

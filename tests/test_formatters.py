@@ -1,4 +1,5 @@
 import datetime
+from decimal import Decimal
 from unittest import TestCase
 
 from pyexcel import Sheet, SeriesReader, save_as, get_sheet
@@ -59,6 +60,19 @@ class TestToFormatFunction:
         value = "abc"
         n_value = formatters.to_format(int, value)
         assert n_value == value
+
+    def test_decimal_2_float(self):
+        n_value = formatters.to_format(float, Decimal("1.10"))
+        assert isinstance(n_value, float)
+        assert n_value == 1.1
+
+    def test_decimal_column_2_float(self):
+        data = [["Price"], [Decimal("1.10")], ["2.50"]]
+        sheet = get_sheet(array=data, name_columns_by_row=0)
+        sheet.column.format("Price", float)
+        prices = list(sheet.column["Price"])
+        assert prices == [1.1, 2.5]
+        assert all(isinstance(price, float) for price in prices)
 
     def test_float_2_string_format(self):
         value = 1.0
