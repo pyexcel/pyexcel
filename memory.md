@@ -54,6 +54,7 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - Row.select and Column.select resolve names and negative positions in one pass before filtering in sheet order. Empty selections keep nothing, and a single string denotes one name.
 - `Sheet` filters deletion indices before passing them to `Matrix` so an index before the start cannot wrap twice and delete data without its label.
 - `Sheet.to_array()` exports every data row, padding missing row names with empty strings and ignoring extra names. This also applies to CSV exports.
+- Appending labeled rows or columns fills gaps in existing labels with blanks before adding the new names. The usual name setters make repeated blanks unique.
 - `core.iget_records` reads the header once, then iterates the remaining rows directly. Using `enumerate` here can retain a raw row while the generator is suspended. The generator drops its previous record before asking the source for another row.
 - `core.iget_records` and `sheet.make_names_unique` share `_deduplicate_names` to suffix duplicate headers. Only the sheet path converts names to stripped strings, also for the names given to the `Sheet` constructor.
 - `Matrix.set_column_at` resolves negative column indices before writing so appended rows use the same column as existing rows. Other cells in new rows are padded with empty strings.
@@ -63,4 +64,6 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - `Sheet` keeps an empty source without names: `name_columns_by_row`/`name_rows_by_column` do nothing, `to_records` yields nothing and `to_dict` returns `{}`. A sheet with data still raises for a wrong index or missing names.
 - `Sheet.project(..., exclusion=True)` collects a one-shot iterator of column names before checking membership. The result keeps the sheet order. A projection with no columns keeps the empty rows and any row names.
 - `Sheet.to_records` reuses one set of custom headers across records. For an iterator it reads at most one record width, using the row count when only rows are named.
+- `Sheet.clone()` preserves both header positions after copying the data and labels. This keeps `sheet.column + other` consistent with `sheet.column += other`, even after a transpose.
 - `Sheet.transpose` swaps header positions with the names. External names default to position zero, while `name_columns_by_row(-1)` selects the last incoming row in `extend_columns_with_rows`.
+- `HttpSource` uses the content type of the response first, then the end of the URL. If that is not a supported file type, it uses the extension in the URL path, without the query or fragment.

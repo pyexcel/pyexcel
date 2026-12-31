@@ -8,6 +8,8 @@ Representation of http sources
 :license: New BSD License
 """
 
+from urllib.parse import urlsplit
+
 from pyexcel import constants
 from pyexcel.source import AbstractSource
 from pyexcel._compact import request
@@ -62,5 +64,8 @@ class HttpSource(AbstractSource):
 
 
 def _get_file_type_from_url(url):
-    extension = url.split(".")
-    return extension[-1]
+    file_type = url.split(".")[-1]
+    if file_type.lower() not in PARSER.get_all_file_types():
+        # The file name can be followed by a query or a fragment.
+        file_type = urlsplit(url).path.split(".")[-1] or file_type
+    return file_type

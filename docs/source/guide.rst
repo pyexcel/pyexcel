@@ -29,7 +29,7 @@ Once you have finished your changes, please provide test case(s), relevant docum
 How to test your contribution
 --------------------------------------------------------------------------------
 
-Although `nose` and `doctest` are both used in code testing, it is advisable
+Although `pytest` and `doctest` are both used in code testing, it is advisable
 that unit tests are put in tests. `doctest` is incorporated only to make sure
 the code examples in documentation remain valid across different development
 releases.
