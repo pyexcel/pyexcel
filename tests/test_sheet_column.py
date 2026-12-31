@@ -19,6 +19,27 @@ class TestSheetColumn(unittest.TestCase):
         data = s.column[-1]
         self.assertEqual(data, ["Column 3", 3, 6, 9])
 
+    def test_set_column_from_overlapping_row(self):
+        sheet = Sheet([[1, 2], [3, 4]])
+        sheet.column[1] = sheet.array[0]
+        assert sheet.array == [[1, 1], [3, 2]]
+
+    def test_set_column_slice_from_overlapping_row(self):
+        sheet = Sheet([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+        sheet.column[1:] = sheet.array[0]
+        assert sheet.array == [[1, 1, 1], [4, 2, 2], [7, 3, 3]]
+
+    def test_column_slice_reuses_iterator_when_appending_rows(self):
+        sheet = Sheet([[1, 2, 3]])
+        sheet.column[::2] = iter([4, 5])
+        assert sheet.array == [[4, 2, 4], [5, "", 5]]
+
+    def test_empty_column_slice_leaves_iterator_untouched(self):
+        sheet = Sheet([[1, 2]])
+        values = iter([3, 4])
+        sheet.column[0:0:-1] = values
+        assert list(values) == [3, 4]
+
     def test_formatter_by_named_column(self):
         """Test one named column"""
         s = Sheet(self.data, "test")

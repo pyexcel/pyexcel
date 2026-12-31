@@ -209,7 +209,7 @@ class Matrix(SheetMeta):
         Other cells in each new row are filled with empty strings.
 
         :param int column_index: negative indices count from the end
-        :param list data_array: values to write
+        :param iterable data_array: values to write
         :param int starting: first row to update, counting from the end
                              for negative values
         :raises IndexError: if column_index or starting is out of range
@@ -221,6 +221,8 @@ class Matrix(SheetMeta):
         if starting < 0:
             starting += nrows
         if 0 <= column_index < ncolumns and 0 <= starting < nrows:
+            # The input may be a row that this column write will change.
+            data_array = tuple(data_array)
             real_len = len(data_array) + starting
             end = min(real_len, nrows)
             for i in range(starting, end):

@@ -58,6 +58,7 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - `core.iget_records` reads the header once, then iterates the remaining rows directly. Using `enumerate` here can retain a raw row while the generator is suspended. The generator drops its previous record before asking the source for another row.
 - `core.iget_records` and `sheet.make_names_unique` share `_deduplicate_names` to suffix duplicate headers. Only the sheet path converts names to stripped strings, also for the names given to the `Sheet` constructor.
 - `Matrix.set_column_at` resolves negative column indices before writing so appended rows use the same column as existing rows. Other cells in new rows are padded with empty strings.
+- Column assignment reads the input into a tuple before writing, since it can be a row of the same sheet. A multi-column slice shares that tuple across all selected columns.
 - Row and column formatting lists share `_shared.selected_indices` with selection so negative indices and names resolve to the same positions.
 - `Matrix.set_row_at` checks the width of the stored copy so an iterator needs no length. A multi-row slice materializes the input once, then stores an independent copy in each row.
 - `Matrix.cell_value` checks negative indices against the original dimensions before expanding either axis for a write.
