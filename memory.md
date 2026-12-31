@@ -65,3 +65,4 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - `Sheet.project(..., exclusion=True)` collects a one-shot iterator of column names before checking membership. The result keeps the sheet order. A projection with no columns keeps the empty rows and any row names.
 - `Sheet.to_records` reuses one set of custom headers across records. For an iterator it reads at most one record width, using the row count when only rows are named.
 - `Sheet.transpose` swaps header positions with the names. External names default to position zero, while `name_columns_by_row(-1)` selects the last incoming row in `extend_columns_with_rows`.
+- `HttpSource` uses the content type of the response first, then the end of the URL. If that is not a supported file type, it uses the extension in the URL path, without the query or fragment.
