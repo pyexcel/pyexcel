@@ -188,6 +188,10 @@ class Sheet(Matrix):
             colnames=copy.deepcopy(self.colnames),
             rownames=copy.deepcopy(self.rownames),
         )
+        # The headers are already separate from the data, but their positions
+        # still determine which incoming row to use when adding columns.
+        new_sheet.__row_index = self.__row_index
+        new_sheet.__column_index = self.__column_index
         return new_sheet
 
     def __deepcopy__(self, memo):
