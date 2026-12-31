@@ -1,6 +1,7 @@
 import datetime
 from decimal import Decimal
 from unittest import TestCase
+from functools import partial
 
 from pyexcel import Sheet, SeriesReader, save_as, get_sheet
 from pyexcel.internal.sheets import formatters
@@ -29,6 +30,43 @@ def test_format_empty_list_on_named_sheet():
     sheet.row.format([], str)
     sheet.column.format([], str)
     assert sheet[0, 0] == 1
+
+
+def test_format_accepts_non_function_callables():
+    class Cleaner:
+        def __init__(self, prefix):
+            self.prefix = prefix
+
+        def add_prefix(self, value):
+            return f"{self.prefix}{value}"
+
+    class Scaler:
+        def __init__(self, factor):
+            self.factor = factor
+
+        def __call__(self, value):
+            return value * self.factor
+
+    sheet = Sheet(
+        [
+            ["Name", "Price", "Flag"],
+            [" alice ", -1.26, True],
+            [" bob ", -3.74, False],
+        ],
+        name_columns_by_row=0,
+    )
+    sheet.column.format("Name", str.strip)
+    sheet.column.format("Price", abs)
+    sheet.column.format("Price", partial(round, ndigits=1))
+    sheet.column.format("Flag", str)
+    assert sheet.column["Name"] == ["alice", "bob"]
+    assert sheet.column["Price"] == [1.3, 3.7]
+    assert sheet.column["Flag"] == ["true", "false"]
+
+    row_sheet = Sheet([[1, 2], [3, 4]])
+    row_sheet.row.format(0, Scaler(10))
+    row_sheet.row.format(1, Cleaner("#").add_prefix)
+    assert row_sheet.to_array() == [[10, 20], ["#3", "#4"]]
 
 
 class TestToFormatFunction:
