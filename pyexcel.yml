@@ -1,9 +1,9 @@
 overrides: "pyexcel.yaml"
 name: "pyexcel"
 nick_name: pyexcel
-version: 0.7.12
-current_version: 0.7.12
-release: 0.7.12
+version: 0.7.13
+current_version: 0.7.13
+release: 0.7.13
 copyright_year: 2014-2026
 branch: master
 is_on_conda: true
