@@ -1,6 +1,6 @@
 
 
-28 contributors
+24 contributors
 ================================================================================
 
 In alphabetical order:
@@ -12,17 +12,13 @@ In alphabetical order:
 * `Dipak Chaudhari <https://github.com/dchaudhari7177>`_
 * `Enzo Laurenceau -- Lhérisson <https://github.com/EnzoLaurenceau>`_
 * `Geng <https://github.com/geng001>`_
-* `grumpyboomer <https://github.com/grumpyboomer>`_
 * `J Harley <https://github.com/julzhk>`_
-* `Joel Nothman <https://github.com/jnothman>`_
 * `John Vandenberg <https://github.com/jayvdb>`_
 * `Leo Fernández <https://github.com/leofdezzz>`_
 * `leofratu <https://github.com/leofratu>`_
 * `Linghui Zeng <https://github.com/mathsyouth>`_
 * `Mark Mayo <https://github.com/marksmayo>`_
-* `menttii <https://github.com/menttii>`_
 * `Nash Aschenbath <https://github.com/Aschenbath>`_
-* `Orxan Mammadov <https://github.com/orxanmammadov>`_
 * `ScrolListry <https://github.com/ScrolListry>`_
 * `Simon Allen <https://github.com/garfunkel>`_
 * `simon klemenc <https://github.com/hiaselhans>`_
