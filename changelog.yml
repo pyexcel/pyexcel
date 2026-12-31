@@ -4,7 +4,7 @@ releases:
 - changes:
   - action: updated
     details:
-    - your next change
+    - Keep appended labels aligned with their data after unnamed rows or columns.
   version: 0.7.13
   date: tbd
 - changes:

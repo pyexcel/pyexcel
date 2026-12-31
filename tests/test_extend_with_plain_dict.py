@@ -1,5 +1,4 @@
 import pytest
-
 from pyexcel import Sheet
 
 
@@ -76,3 +75,45 @@ def test_extend_rows_preserves_duplicate_labels_in_exports():
         "x-2": [3],
         "x-1": [4],
     }
+
+
+def test_named_row_after_unnamed_data():
+    sheet = Sheet([[10], [20]], rownames=["A", "B"])
+    sheet.set_column_at(0, [10, 20, 30])
+
+    sheet.row += {"Total": [60]}
+
+    assert sheet.row["Total"] == [60]
+    assert sheet.to_array() == [["A", 10], ["B", 20], ["", 30], ["Total", 60]]
+
+
+def test_named_column_after_unnamed_data():
+    sheet = Sheet([[100, 2], [200, 3]])
+
+    sheet.extend_columns({"tax": [9, 23]})
+
+    assert sheet.column["tax"] == [9, 23]
+    assert list(sheet.to_records()) == [
+        {"": 100, "-1": 2, "tax": 9},
+        {"": 200, "-1": 3, "tax": 23},
+    ]
+
+
+def test_appending_a_sheet_after_an_unnamed_column():
+    sheet = Sheet([[100, 2]], colnames=["amount"])
+    extra = Sheet([[9]], colnames=["tax"])
+
+    combined = sheet.column + extra
+
+    assert combined.column["tax"] == [9]
+    assert combined.to_array() == [["amount", "", "tax"], [100, 2, 9]]
+
+
+def test_empty_extensions_do_not_create_names():
+    sheet = Sheet([[1, 2]])
+
+    sheet.extend_rows({})
+    sheet.extend_columns({})
+
+    assert sheet.rownames == []
+    assert sheet.colnames == []

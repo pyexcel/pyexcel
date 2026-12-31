@@ -6,7 +6,7 @@ Change log
 
 **updated**
 
-#. your next change
+#. Keep appended labels aligned with their data after unnamed rows or columns.
 
 0.7.12 - 31.12.2026
 --------------------------------------------------------------------------------
