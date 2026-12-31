@@ -4,7 +4,7 @@ releases:
 - changes:
   - action: updated
     details:
-    - your next change
+    - Keep the header position when adding columns to a copy of a sheet.
   version: 0.7.13
   date: tbd
 - changes:
