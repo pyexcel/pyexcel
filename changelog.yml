@@ -8,8 +8,8 @@ releases:
     - Convert the names given to the Sheet constructor to unique strings, as the colnames and rownames setters do.
     - Read an empty dictionary as an empty sheet, like an empty list of records.
     - Accept iterators when assigning a row or the same values to a slice of rows.
-  version: unreleased
-  date: tbd
+  version: 0.7.12
+  date: 31.12.2026
 - changes:
   - action: updated
     details:
