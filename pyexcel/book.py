@@ -46,7 +46,16 @@ class Book(BookMeta):
         """independent function so that it could be called multiple times"""
         self.__path = path
         self.filename = filename
+        if sheets is None:
+            return
         self.load_from_sheets(sheets)
+        # the new content replaces the old sheets, which can be read until now
+        new_names = list(sheets.keys())
+        for name in new_names:
+            self.__sheets.move_to_end(name)
+        for name in self.sheet_names():
+            if name not in new_names:
+                self.remove_sheet(name)
 
     def load_from_sheets(self, sheets):
         """

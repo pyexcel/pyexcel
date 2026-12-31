@@ -6,6 +6,7 @@ releases:
     details:
     - Keep appended labels aligned with their data after unnamed rows or columns.
     - Keep the header position when adding columns to a copy of a sheet.
+    - Replace the sheets of a book when assigning new content to it, such as `book.bookdict = ...`, instead of adding to them.
   version: 0.7.13
   date: tbd
 - changes:

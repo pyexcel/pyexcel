@@ -1,3 +1,5 @@
+from collections import OrderedDict
+
 import pytest
 import pyexcel as p
 
@@ -70,3 +72,34 @@ def test_invalid_sheet_removal_keeps_attributes(key, error):
     with pytest.raises(error):
         book.remove_sheet(key)
     assert book.Sales is book["Sales"]
+
+
+def test_assigning_bookdict_replaces_existing_sheets():
+    book = p.Book({"Old": [[1, 2]]})
+
+    book.bookdict = {"New": [[3, 4]]}
+    assert book.sheet_names() == ["New"]
+    assert book.New is book["New"]
+    assert book.New.array == [[3, 4]]
+    assert not hasattr(book, "Old")
+
+
+def test_assigning_bookdict_replaces_overlapping_and_removed_sheets():
+    book = p.Book({"A": [[1]], "B": [[2]]})
+
+    book.bookdict = {"A": [[9]]}
+    assert book.sheet_names() == ["A"]
+    assert book.A.array == [[9]]
+    assert not hasattr(book, "B")
+
+
+def test_assigning_bookdict_can_read_the_old_sheets():
+    book = p.Book({"A": [[1]], "B": [[2]]})
+
+    def rows():
+        yield [book.B[0, 0] + 8]
+
+    book.bookdict = OrderedDict([("C", rows()), ("A", [[3]])])
+    assert book.sheet_names() == ["C", "A"]
+    assert book.C.array == [[10]]
+    assert not hasattr(book, "B")
