@@ -1,7 +1,8 @@
 import datetime
+from decimal import Decimal
 from unittest import TestCase
 
-from pyexcel import SeriesReader, save_as, get_sheet
+from pyexcel import Sheet, SeriesReader, save_as, get_sheet
 from pyexcel.internal.sheets import formatters
 
 from .base import clean_up_files
@@ -13,6 +14,21 @@ def increase_func(x):
 
 def increase_float_func(x):
     return float(x) + 1
+
+
+def test_format_negative_indices_in_lists():
+    sheet = Sheet([[1, 2], [3, 4]])
+    sheet.row.format([-1, 1], increase_func)
+    assert sheet.to_array() == [[1, 2], [4, 5]]
+    sheet.column.format([-1], str)
+    assert sheet.to_array() == [[1, "2"], [4, "5"]]
+
+
+def test_format_empty_list_on_named_sheet():
+    sheet = Sheet([[1]], rownames=["A"], colnames=["B"])
+    sheet.row.format([], str)
+    sheet.column.format([], str)
+    assert sheet[0, 0] == 1
 
 
 class TestToFormatFunction:
@@ -44,6 +60,19 @@ class TestToFormatFunction:
         value = "abc"
         n_value = formatters.to_format(int, value)
         assert n_value == value
+
+    def test_decimal_2_float(self):
+        n_value = formatters.to_format(float, Decimal("1.10"))
+        assert isinstance(n_value, float)
+        assert n_value == 1.1
+
+    def test_decimal_column_2_float(self):
+        data = [["Price"], [Decimal("1.10")], ["2.50"]]
+        sheet = get_sheet(array=data, name_columns_by_row=0)
+        sheet.column.format("Price", float)
+        prices = list(sheet.column["Price"])
+        assert prices == [1.1, 2.5]
+        assert all(isinstance(price, float) for price in prices)
 
     def test_float_2_string_format(self):
         value = 1.0

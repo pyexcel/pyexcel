@@ -85,6 +85,8 @@ class DictReader(ArrayReader):
         keys = list(keys)
         if not isinstance(self._native_sheet, OrderedDict):
             keys = sorted(keys)
+        if not keys:
+            return
         if self._keywords.get("with_keys", True):
             yield keys
 

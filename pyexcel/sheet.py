@@ -91,8 +91,8 @@ class Sheet(Matrix):
         """
         self.__column_names = []
         self.__row_names = []
-        self.__row_index = -1
-        self.__column_index = -1
+        self.__row_index = 0
+        self.__column_index = 0
         self.init(
             sheet=sheet,
             name=name,
@@ -161,14 +161,14 @@ class Sheet(Matrix):
             self.name_columns_by_row(name_columns_by_row)
         else:
             if colnames:
-                self.__column_names = colnames
+                self.__column_names = make_names_unique(colnames)
         if name_rows_by_column != -1:
             if rownames:
                 raise NotImplementedError(constants.MESSAGE_NOT_IMPLEMENTED_02)
             self.name_rows_by_column(name_rows_by_column)
         else:
             if rownames:
-                self.__row_names = rownames
+                self.__row_names = make_names_unique(rownames)
         if transpose_after:
             self.transpose()
 
@@ -185,6 +185,10 @@ class Sheet(Matrix):
         return self.clone()
 
     def transpose(self):
+        self.__row_index, self.__column_index = (
+            self.__column_index,
+            self.__row_index,
+        )
         self.__column_names, self.__row_names = (
             self.__row_names,
             self.__column_names,
@@ -460,8 +464,7 @@ class Sheet(Matrix):
         rows = list(rows)
         if len(self.colnames) > 0:
             if column_names is None:
-                header_index = self.__row_index if self.__row_index >= 0 else 0
-                column_names = rows.pop(header_index)
+                column_names = rows.pop(self.__row_index)
             self.__column_names = make_names_unique(
                 self.__column_names + list(column_names)
             )
