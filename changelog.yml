@@ -4,6 +4,7 @@ releases:
 - changes:
   - action: updated
     details:
+    - Keep appended labels aligned with their data after unnamed rows or columns.
     - Keep the header position when adding columns to a copy of a sheet.
   version: 0.7.13
   date: tbd

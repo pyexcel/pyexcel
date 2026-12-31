@@ -54,6 +54,7 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - Row.select and Column.select resolve names and negative positions in one pass before filtering in sheet order. Empty selections keep nothing, and a single string denotes one name.
 - `Sheet` filters deletion indices before passing them to `Matrix` so an index before the start cannot wrap twice and delete data without its label.
 - `Sheet.to_array()` exports every data row, padding missing row names with empty strings and ignoring extra names. This also applies to CSV exports.
+- Appending labeled rows or columns fills gaps in existing labels with blanks before adding the new names. The usual name setters make repeated blanks unique.
 - `core.iget_records` reads the header once, then iterates the remaining rows directly. Using `enumerate` here can retain a raw row while the generator is suspended. The generator drops its previous record before asking the source for another row.
 - `core.iget_records` and `sheet.make_names_unique` share `_deduplicate_names` to suffix duplicate headers. Only the sheet path converts names to stripped strings, also for the names given to the `Sheet` constructor.
 - `Matrix.set_column_at` resolves negative column indices before writing so appended rows use the same column as existing rows. Other cells in new rows are padded with empty strings.
