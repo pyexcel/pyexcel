@@ -9,7 +9,6 @@ Locally shared utility functions
 """
 
 import re
-import types
 from typing import Tuple
 from operator import index
 from functools import partial
@@ -40,7 +39,7 @@ class CommonPropertyAmongRowNColumn:
     def get_converter(theformatter):
         """return the actual converter or a built-in converter"""
         converter = None
-        if isinstance(theformatter, types.FunctionType):
+        if callable(theformatter) and not isinstance(theformatter, type):
             converter = theformatter
         else:
             converter = partial(to_format, theformatter)
