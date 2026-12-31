@@ -209,6 +209,8 @@ class Column(utils.CommonPropertyAmongRowNColumn):
                 aslice,
                 self._ref.number_of_columns(),
             )
+            if len(my_range) > 1:
+                a_column = tuple(a_column)
             for i in my_range:
                 self._ref.set_column_at(i, a_column)
         elif isinstance(aslice, str):
