@@ -57,6 +57,7 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - Appending labeled rows or columns fills gaps in existing labels with blanks before adding the new names. The usual name setters make repeated blanks unique.
 - `core.iget_records` reads the header once, then iterates the remaining rows directly. Using `enumerate` here can retain a raw row while the generator is suspended. The generator drops its previous record before asking the source for another row.
 - `core.iget_records` and `sheet.make_names_unique` share `_deduplicate_names` to suffix duplicate headers. Only the sheet path converts names to stripped strings, also for the names given to the `Sheet` constructor.
+- `core.iget_records` extends and deduplicates headers per row when a row is wider than the header row, without mutating `headers` or `custom_headers` or expanding shorter rows.
 - `Matrix.set_column_at` resolves negative column indices before writing so appended rows use the same column as existing rows. Other cells in new rows are padded with empty strings.
 - Row and column formatting lists share `_shared.selected_indices` with selection so negative indices and names resolve to the same positions.
 - `Matrix.set_row_at` checks the width of the stored copy so an iterator needs no length. A multi-row slice materializes the input once, then stores an independent copy in each row.
