@@ -26,6 +26,15 @@ def _deletion_indices(indices, size):
     return [i if i >= 0 else size + i for i in indices if -size <= i < size]
 
 
+def _extended_names(names, size, additions):
+    # Appended data starts after the last row or column, even when some
+    # existing rows or columns have no name.
+    additions = list(additions)
+    if additions and len(names) < size:
+        names = names + [constants.DEFAULT_NA] * (size - len(names))
+    return names + additions
+
+
 class Sheet(Matrix):
     """Two dimensional data container for filtering, formatting and iteration
 
@@ -179,6 +188,10 @@ class Sheet(Matrix):
             colnames=copy.deepcopy(self.colnames),
             rownames=copy.deepcopy(self.rownames),
         )
+        # The headers are already separate from the data, but their positions
+        # still determine which incoming row to use when adding columns.
+        new_sheet.__row_index = self.__row_index
+        new_sheet.__column_index = self.__column_index
         return new_sheet
 
     def __deepcopy__(self, memo):
@@ -443,8 +456,9 @@ class Sheet(Matrix):
         :param ordereddist/list rows: a list of rows.
         """
         if isinstance(rows, dict):
+            size = self.number_of_rows()
             Matrix.extend_rows(self, list(rows.values()))
-            self.rownames = self.rownames + list(rows)
+            self.rownames = _extended_names(self.rownames, size, rows)
         elif len(self.rownames) > 0:
             raise TypeError(
                 constants.MESSAGE_DATA_ERROR_ORDEREDDICT_IS_EXPECTED,
@@ -465,8 +479,8 @@ class Sheet(Matrix):
         if len(self.colnames) > 0:
             if column_names is None:
                 column_names = rows.pop(self.__row_index)
-            self.__column_names = make_names_unique(
-                self.__column_names + list(column_names)
+            self.colnames = _extended_names(
+                self.colnames, self.number_of_columns(), column_names
             )
         Matrix.extend_columns_with_rows(self, rows)
 
@@ -476,8 +490,9 @@ class Sheet(Matrix):
         :param ordereddist/list columns: a list of columns
         """
         if isinstance(columns, dict):
+            size = self.number_of_columns()
             Matrix.extend_columns(self, list(columns.values()))
-            self.colnames = self.colnames + list(columns)
+            self.colnames = _extended_names(self.colnames, size, columns)
         elif len(self.colnames) > 0:
             raise TypeError(
                 constants.MESSAGE_DATA_ERROR_ORDEREDDICT_IS_EXPECTED,

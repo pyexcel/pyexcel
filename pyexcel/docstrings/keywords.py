@@ -353,8 +353,8 @@ I_NOTE = """
 for csv, csvz file formats, file handles will be left open.
 for xls, ods file formats, the file is read all into memory and
 is close afterwards.
-for xlsx, file handles will be left open in python 2.7 - 3.5 by
-pyexcel-xlsx(openpyxl).
+for xlsx and xlsm, file handles opened for streaming reads remain open
+until :func:`pyexcel.free_resources` is called.
 In other words, pyexcel-xls, pyexcel-ods, pyexcel-ods3 won't leak
 file handles.
 """

@@ -1,7 +1,16 @@
 Change log
 ================================================================================
 
-unreleased - tbd
+0.7.13 - 31.12.2026
+--------------------------------------------------------------------------------
+
+**updated**
+
+#. Keep appended labels aligned with their data after unnamed rows or columns.
+#. Keep the header position when adding columns to a copy of a sheet.
+#. Find the file type of a url when a query or a fragment follows the file name.
+
+0.7.12 - 31.12.2026
 --------------------------------------------------------------------------------
 
 **updated**
@@ -10,6 +19,8 @@ unreleased - tbd
    them unchanged.
 #. Convert the names given to the Sheet constructor to unique strings, as the
    colnames and rownames setters do.
+#. Read an empty dictionary as an empty sheet, like an empty list of records.
+#. Accept iterators when assigning a row or the same values to a slice of rows.
 
 0.7.11 - 29.12.2026
 --------------------------------------------------------------------------------
