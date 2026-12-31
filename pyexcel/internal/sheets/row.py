@@ -179,6 +179,8 @@ class Row(utils.CommonPropertyAmongRowNColumn):
             self._ref.set_named_row_at(aslice, a_row)
         elif isinstance(aslice, slice):
             my_range = utils.analyse_slice(aslice, self._ref.number_of_rows())
+            if len(my_range) > 1:
+                a_row = list(a_row)
             for i in my_range:
                 self._ref.set_row_at(i, a_row)
         else:

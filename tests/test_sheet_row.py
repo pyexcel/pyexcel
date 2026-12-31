@@ -85,6 +85,24 @@ class TestSheetRow(unittest.TestCase):
         s.row += data
         assert s.row["Row 5"] == [10, 11, 12]
 
+    def test_iterator_row_updates_width(self):
+        s = Sheet([[1, 2], [3, 4]])
+        s.row[0] = iter([5, 6, 7])
+        eq_(s.number_of_columns(), 3)
+        eq_(s.to_array(), [[5, 6, 7], [3, 4, ""]])
+
+    def test_iterator_reused_across_row_slice(self):
+        s = Sheet([[1, 2], [3, 4], [5, 6]])
+        s.row[::2] = iter([7, 8])
+        s[0, 0] = 9
+        eq_(s.to_array(), [[9, 8], [3, 4], [7, 8]])
+
+    def test_empty_slice_leaves_iterator_untouched(self):
+        s = Sheet([[1, 2]])
+        values = iter([3, 4])
+        s.row[0:0:-1] = values
+        eq_(list(values), [3, 4])
+
     def test_rows_set_by_slice_are_independent(self):
         s = Sheet([[1, 2], [3, 4], [5, 6]])
         content = [0, 0]
