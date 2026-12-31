@@ -8,6 +8,7 @@ Change log
 
 #. Keep appended labels aligned with their data after unnamed rows or columns.
 #. Keep the header position when adding columns to a copy of a sheet.
+#. Find the file type of a url when a query or a fragment follows the file name.
 
 0.7.12 - 31.12.2026
 --------------------------------------------------------------------------------
