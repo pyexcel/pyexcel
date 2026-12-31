@@ -10,6 +10,8 @@ unreleased - tbd
    them unchanged.
 #. Convert the names given to the Sheet constructor to unique strings, as the
    colnames and rownames setters do.
+#. Read an empty dictionary as an empty sheet, like an empty list of records.
+#. Accept iterators when assigning a row or the same values to a slice of rows.
 
 0.7.11 - 29.12.2026
 --------------------------------------------------------------------------------
