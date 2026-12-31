@@ -6,7 +6,7 @@ Change log
 
 **updated**
 
-#. your next change
+#. Keep the header position when adding columns to a copy of a sheet.
 
 0.7.12 - 31.12.2026
 --------------------------------------------------------------------------------
