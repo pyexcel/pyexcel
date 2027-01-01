@@ -61,3 +61,26 @@ def test_iget_records_keeps_original_header_types_and_whitespace():
         ("x", 5),
         ("x-1", 6),
     ]
+
+
+def test_to_records_keeps_columns_after_custom_headers_collide():
+    sheet = Sheet([[1, 2, 3], [4, 5, 6]], colnames=["A", "a", "a-1"])
+    headers = (name.lower() for name in sheet.colnames)
+
+    records = sheet.to_records(headers)
+
+    assert [list(record.items()) for record in records] == [
+        [("a", 1), ("a-2", 2), ("a-1", 3)],
+        [("a", 4), ("a-2", 5), ("a-1", 6)],
+    ]
+
+
+def test_to_records_only_reserves_custom_headers_used_by_each_column():
+    sheet = Sheet([[1, 2], [3, 4]], rownames=["top", "bottom"])
+    headers = ["x", "x", "x-1"]
+
+    assert list(sheet.to_records(headers)) == [
+        {"x": 1, "x-1": 3},
+        {"x": 2, "x-1": 4},
+    ]
+    assert headers == ["x", "x", "x-1"]
