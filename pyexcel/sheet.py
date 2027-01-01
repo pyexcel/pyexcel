@@ -160,6 +160,8 @@ class Sheet(Matrix):
         self.name = name
         self.__column_names = []
         self.__row_names = []
+        self.__row_index = 0
+        self.__column_index = 0
         if transpose_before:
             self.transpose()
         self.row = NamedRow(self)
