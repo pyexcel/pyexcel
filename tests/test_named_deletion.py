@@ -2,6 +2,26 @@ import pytest
 from pyexcel import Sheet
 
 
+@pytest.mark.parametrize("index", [2, -1])
+def test_delete_unlabeled_row_after_named_rows(index):
+    sheet = Sheet([[1], [2], [3]], rownames=["first"])
+    sheet.delete_rows([index])
+
+    assert sheet.get_internal_array() == [[1], [2]]
+    assert sheet.rownames == ["first"]
+    assert sheet.row["first"] == [1]
+
+
+@pytest.mark.parametrize("index", [2, -1])
+def test_delete_unlabeled_column_after_named_columns(index):
+    sheet = Sheet([[1, 2, 3]], colnames=["first"])
+    sheet.delete_columns([index])
+
+    assert sheet.get_internal_array() == [[1, 2]]
+    assert sheet.colnames == ["first"]
+    assert sheet.column["first"] == [1]
+
+
 @pytest.mark.parametrize("index", [0, 1, 3, -1])
 def test_delete_named_column_by_index_preserves_row_names(index):
     data = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]]

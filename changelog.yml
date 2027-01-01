@@ -2,6 +2,9 @@ name: pyexcel
 organisation: pyexcel
 releases:
 - changes:
+  - action: fixed
+    details:
+    - Delete rows and columns by position even when only some have names.
   - action: updated
     details:
     - Keep appended labels aligned with their data after unnamed rows or columns.
