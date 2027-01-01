@@ -52,7 +52,7 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - New output/input format attribute (e.g. `sheet.xyz`) comes from plugin registration, not hardcoding in Sheet.
 - Row and column slicing shares `internal/sheets/_shared.py`: reversed or negative-bound slices follow Python normalization, a zero step raises, and forward slices retain the existing equal-bound single-index behavior.
 - Row.select and Column.select resolve names and negative positions in one pass before filtering in sheet order. Empty selections keep nothing, and a single string denotes one name.
-- `Sheet` filters deletion indices before passing them to `Matrix` so an index before the start cannot wrap twice and delete data without its label.
+- `Sheet` filters deletion indices before passing them to `Matrix` so an index before the start cannot wrap twice and delete data without its label. The larger of the data size and label count sets the bounds, so trailing unnamed rows and columns can be deleted by position.
 - `Sheet.to_array()` exports every data row, padding missing row names with empty strings and ignoring extra names. This also applies to CSV exports.
 - Appending labeled rows or columns fills gaps in existing labels with blanks before adding the new names. The usual name setters make repeated blanks unique.
 - `core.iget_records` reads the header once, then iterates the remaining rows directly. Using `enumerate` here can retain a raw row while the generator is suspended. The generator drops its previous record before asking the source for another row.
