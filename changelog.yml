@@ -2,6 +2,9 @@ name: pyexcel
 organisation: pyexcel
 releases:
 - changes:
+  - action: fixed
+    details:
+    - Keep all values when Sheet.to_records receives duplicate custom headers.
   - action: updated
     details:
     - Keep appended labels aligned with their data after unnamed rows or columns.
