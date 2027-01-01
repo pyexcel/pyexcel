@@ -8,6 +8,7 @@ Excel book
 :license: New BSD License, see LICENSE for more details
 """
 
+from pyexcel import constants
 from pyexcel.sheet import Sheet
 from pyexcel._compact import OrderedDict
 from pyexcel.internal.meta import BookMeta
@@ -111,9 +112,9 @@ class Book(BookMeta):
         Get the sheet with the specified index
         """
         sheet_names = self.sheet_names()
-        if index < len(sheet_names):
-            sheet_name = sheet_names[index]
-            return self.sheet_by_name(sheet_name)
+        if -len(sheet_names) <= index < len(sheet_names):
+            return self.sheet_by_name(sheet_names[index])
+        raise IndexError(constants.MESSAGE_INDEX_OUT_OF_RANGE)
 
     def remove_sheet(self, sheet):
         """
