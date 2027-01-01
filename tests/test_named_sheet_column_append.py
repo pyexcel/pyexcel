@@ -71,6 +71,44 @@ def test_deepcopy_keeps_the_header_column_for_later_transpose():
     assert copied.to_array() == [["A", "B"], [1, 3], [2, 4]]
 
 
+def test_reinit_resets_header_row_before_column_addition():
+    sheet = Sheet([[1], [2], ["old"]])
+    sheet.name_columns_by_row(-1)
+    sheet.init([[100], [200]], colnames=["amount"])
+    extra = Sheet([["tax"], [9], [23]])
+
+    combined = sheet.column + extra
+
+    expected = [["amount", "tax"], [100, 9], [200, 23]]
+    assert combined.to_array() == expected
+    assert list(combined.to_records()) == [
+        {"amount": 100, "tax": 9},
+        {"amount": 200, "tax": 23},
+    ]
+    assert sheet.to_array() == [["amount"], [100], [200]]
+    assert extra.to_array() == [["tax"], [9], [23]]
+
+
+def test_reinit_resets_header_row_before_inplace_addition():
+    sheet = Sheet([[1], [2], ["old"]])
+    sheet.name_columns_by_row(-1)
+    sheet.init([[100], [200]], colnames=["amount"])
+
+    sheet.column += Sheet([["tax"], [9], [23]])
+
+    assert sheet.to_array() == [["amount", "tax"], [100, 9], [200, 23]]
+
+
+def test_reinit_resets_header_column_before_transpose():
+    sheet = Sheet([[1, "old", 2]], name_rows_by_column=1)
+    sheet.init([[100, 200]], rownames=["amount"])
+    sheet.transpose()
+
+    combined = sheet.column + Sheet([["tax"], [9], [23]])
+
+    assert combined.to_array() == [["amount", "tax"], [100, 9], [200, 23]]
+
+
 def test_extend_columns_with_rows_uses_first_row_as_header():
     # External names and a copy of a first-row header both use row zero.
     for sheet in (
