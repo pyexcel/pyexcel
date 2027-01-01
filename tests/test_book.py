@@ -70,3 +70,14 @@ def test_invalid_sheet_removal_keeps_attributes(key, error):
     with pytest.raises(error):
         book.remove_sheet(key)
     assert book.Sales is book["Sales"]
+
+
+@pytest.mark.parametrize("index", [2, -3])
+def test_sheet_by_index_out_of_range(index):
+    book = p.Book({"Sales": [[1]], "Totals": [[2]]})
+    assert book[0].name == "Sales"
+    assert book[-1].name == "Totals"
+    with pytest.raises(IndexError):
+        book.sheet_by_index(index)
+    with pytest.raises(IndexError):
+        book[index]
