@@ -519,14 +519,14 @@ class Sheet(Matrix):
         Yield one dictionary per row using column names as keys.
         If only rows are named, yield one dictionary per column instead.
         Custom headers replace the keys for every record, even when
-        supplied as an iterator.
+        supplied as an iterator. Repeated keys get numeric suffixes.
         """
         if self.colnames:
-            headers = custom_headers or self.colnames
+            headers = self.colnames
             records = self.rows()
             width = self.number_of_columns()
         elif self.rownames:
-            headers = custom_headers or self.rownames
+            headers = self.rownames
             records = self.columns()
             width = self.number_of_rows()
         elif self._is_empty():
@@ -534,8 +534,8 @@ class Sheet(Matrix):
         else:
             raise ValueError(constants.MESSAGE_DATA_ERROR_NO_SERIES)
 
-        if isinstance(headers, Iterator):
-            headers = tuple(islice(headers, width))
+        if custom_headers:
+            headers = _deduplicate_names(list(islice(custom_headers, width)))
         for values in records:
             yield OrderedDict(zip(headers, values))
 
