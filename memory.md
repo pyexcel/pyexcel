@@ -67,3 +67,4 @@ Extending: write a source/parser/renderer class, register in a `PyexcelPluginCha
 - `Sheet.clone()` preserves both header positions after copying the data and labels. This keeps `sheet.column + other` consistent with `sheet.column += other`, even after a transpose.
 - `Sheet.transpose` swaps header positions with the names. External names default to position zero, while `name_columns_by_row(-1)` selects the last incoming row in `extend_columns_with_rows`.
 - `HttpSource` uses the content type of the response first, then the end of the URL. If that is not a supported file type, it uses the extension in the URL path, without the query or fragment.
+- `Sheet.named_rows()` and `Sheet.named_columns()` pair each label with the data at its position. They retain empty lists for labels beyond the data and avoid a linear name lookup on every iteration.

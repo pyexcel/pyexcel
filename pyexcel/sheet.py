@@ -628,17 +628,17 @@ class Sheet(Matrix):
 
     def named_rows(self):
         """iterate rows using row names"""
-        for row_name in self.__row_names:
+        for index, row_name in enumerate(self.__row_names):
             try:
-                yield {row_name: self.row[row_name]}
+                yield {row_name: self.row_at(index)}
             except IndexError:
                 yield {row_name: []}
 
     def named_columns(self):
         """iterate rows using column names"""
-        for column_name in self.__column_names:
+        for index, column_name in enumerate(self.__column_names):
             try:
-                yield {column_name: self.column[column_name]}
+                yield {column_name: self.column_at(index)}
             except IndexError:
                 yield {column_name: []}
 
