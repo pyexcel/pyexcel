@@ -426,28 +426,26 @@ class Matrix(SheetMeta):
 
     def _paste_rows(self, topleft_corner, rows):
         starting_row, starting_column = topleft_corner
-        number_of_rows = self.number_of_rows()
-        number_of_columns = self.number_of_columns()
-        delta = starting_row - number_of_rows
-        if delta > 0:
-            max_columns = max(starting_column, number_of_columns)
-            empty_row = [
-                [constants.DEFAULT_NA for _ in compact.irange(max_columns)]
-                for __ in compact.irange(delta)
-            ]
-            self._extend_row(empty_row)
+        # fill the gap between the sheet and the pasted rows
+        self.__width, self.__array = uniform(
+            self.__array, starting_row, starting_column + 1
+        )
         number_of_rows = self.number_of_rows()
         for index, row in enumerate(rows):
             set_index = starting_row + index
             if set_index < number_of_rows:
-                self._set_row_at(set_index, row, starting=topleft_corner[1])
+                self._set_row_at(set_index, row, starting=starting_column)
             else:
-                real_row = [constants.DEFAULT_NA] * topleft_corner[1] + row
+                real_row = [constants.DEFAULT_NA] * starting_column + row
                 self._extend_row(real_row)
         self.__width, self.__array = uniform(self.__array)
 
     def _paste_columns(self, topleft_corner, columns):
-        starting_column = topleft_corner[1]
+        starting_row, starting_column = topleft_corner
+        # fill the gap between the sheet and the pasted columns
+        self.__width, self.__array = uniform(
+            self.__array, starting_row + 1, starting_column
+        )
         number_of_columns = self.number_of_columns()
         for index, column in enumerate(columns):
             set_index = starting_column + index
@@ -455,10 +453,10 @@ class Matrix(SheetMeta):
                 self.set_column_at(
                     set_index,
                     column,
-                    starting=topleft_corner[0],
+                    starting=starting_row,
                 )
             else:
-                real_column = [constants.DEFAULT_NA] * topleft_corner[0]
+                real_column = [constants.DEFAULT_NA] * starting_row
                 real_column += column
                 self.extend_columns([real_column])
         self.__width, self.__array = uniform(self.__array)
