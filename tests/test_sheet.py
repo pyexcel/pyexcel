@@ -109,3 +109,23 @@ def test_to_records_reads_only_one_set_of_custom_headers():
         {"x": 3, "y": 4},
     ]
     assert next(headers) == "unused"
+
+
+def test_named_iterators_use_positions_after_renaming_labels():
+    sheet = Sheet(
+        [[1, 2], [3, 4]],
+        colnames=["a", "b", "extra"],
+        rownames=["x", "y", "extra"],
+    )
+    sheet.colnames[1] = "a"
+    sheet.rownames[1] = "x"
+    assert list(sheet.named_columns()) == [
+        {"a": [1, 3]},
+        {"a": [2, 4]},
+        {"extra": []},
+    ]
+    assert list(sheet.named_rows()) == [
+        {"x": [1, 2]},
+        {"x": [3, 4]},
+        {"extra": []},
+    ]
